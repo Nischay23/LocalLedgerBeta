@@ -8,7 +8,7 @@ The package lists below come from the installed Windows dependency tree includin
 
 Review upstream terms for [Docker Desktop](https://docs.docker.com/subscription-billing/desktop-license/), [Playwright container](https://playwright.dev/docs/docker), [Redis](https://redis.io/legal/licenses/) and [PostgreSQL](https://www.postgresql.org/about/licence/). The container base has its own Linux package inventory. Its transitive rights and any third-party marks have not been independently cleared.
 
-542 package versions across 16 licence labels.
+The lockfile pins 656 package versions. The first table covers 542 installed versions across 16 licence labels. A second table covers the other 114 versions using npm declarations. Check the complete copyright and licence notices for every dependency before any distribution.
 
 | Package | Version | Declared licence | Licence file |
 | --- | --- | --- | --- |
@@ -554,3 +554,124 @@ Review upstream terms for [Docker Desktop](https://docs.docker.com/subscription-
 | zeptomatch | 2.1.0 | MIT | Included upstream |
 | zod | 4.6.7 | MIT | Included upstream |
 | zod-validation-error | 4.0.2 | MIT | Included upstream |
+
+## Additional locked platforms
+
+Versioned package manifests from the [public npm registry](https://registry.npmjs.org/). These optional platforms were absent from the Windows installation. Declarations alone do not clear bundled native code for distribution. This installer contains none of these binaries.
+
+| Package | Version | Declared licence |
+| --- | --- | --- |
+| @emnapi/runtime | 1.11.3 | MIT |
+| @esbuild/aix-ppc64 | 0.28.2 | MIT |
+| @esbuild/android-arm64 | 0.28.2 | MIT |
+| @esbuild/android-arm | 0.28.2 | MIT |
+| @esbuild/android-x64 | 0.28.2 | MIT |
+| @esbuild/darwin-arm64 | 0.28.2 | MIT |
+| @esbuild/darwin-x64 | 0.28.2 | MIT |
+| @esbuild/freebsd-arm64 | 0.28.2 | MIT |
+| @esbuild/freebsd-x64 | 0.28.2 | MIT |
+| @esbuild/linux-arm64 | 0.28.2 | MIT |
+| @esbuild/linux-arm | 0.28.2 | MIT |
+| @esbuild/linux-ia32 | 0.28.2 | MIT |
+| @esbuild/linux-loong64 | 0.28.2 | MIT |
+| @esbuild/linux-mips64el | 0.28.2 | MIT |
+| @esbuild/linux-ppc64 | 0.28.2 | MIT |
+| @esbuild/linux-riscv64 | 0.28.2 | MIT |
+| @esbuild/linux-s390x | 0.28.2 | MIT |
+| @esbuild/linux-x64 | 0.28.2 | MIT |
+| @esbuild/netbsd-arm64 | 0.28.2 | MIT |
+| @esbuild/netbsd-x64 | 0.28.2 | MIT |
+| @esbuild/openbsd-arm64 | 0.28.2 | MIT |
+| @esbuild/openbsd-x64 | 0.28.2 | MIT |
+| @esbuild/openharmony-arm64 | 0.28.2 | MIT |
+| @esbuild/sunos-x64 | 0.28.2 | MIT |
+| @esbuild/win32-arm64 | 0.28.2 | MIT |
+| @esbuild/win32-ia32 | 0.28.2 | MIT |
+| @img/sharp-darwin-arm64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-darwin-x64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-freebsd-wasm32 | 0.35.6 | Apache-2.0 |
+| @img/sharp-libvips-darwin-arm64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-darwin-x64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linux-arm64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linux-arm | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linux-ppc64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linux-riscv64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linux-s390x | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linux-x64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linuxmusl-arm64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-libvips-linuxmusl-x64 | 1.3.5 | LGPL-3.0-or-later |
+| @img/sharp-linux-arm64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-linux-arm | 0.35.6 | Apache-2.0 |
+| @img/sharp-linux-ppc64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-linux-riscv64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-linux-s390x | 0.35.6 | Apache-2.0 |
+| @img/sharp-linux-x64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-linuxmusl-arm64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-linuxmusl-x64 | 0.35.6 | Apache-2.0 |
+| @img/sharp-wasm32 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later AND MIT |
+| @img/sharp-webcontainers-wasm32 | 0.35.6 | Apache-2.0 |
+| @img/sharp-win32-arm64 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
+| @img/sharp-win32-ia32 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later |
+| @next/swc-darwin-arm64 | 16.4.6 | MIT |
+| @next/swc-darwin-x64 | 16.4.6 | MIT |
+| @next/swc-linux-arm64-gnu | 16.4.6 | MIT |
+| @next/swc-linux-arm64-musl | 16.4.6 | MIT |
+| @next/swc-linux-x64-gnu | 16.4.6 | MIT |
+| @next/swc-linux-x64-musl | 16.4.6 | MIT |
+| @next/swc-win32-arm64-msvc | 16.4.6 | MIT |
+| @rolldown/binding-android-arm-eabi | 1.3.4 | MIT |
+| @rolldown/binding-android-arm64 | 1.3.4 | MIT |
+| @rolldown/binding-darwin-arm64 | 1.3.4 | MIT |
+| @rolldown/binding-darwin-x64 | 1.3.4 | MIT |
+| @rolldown/binding-freebsd-x64 | 1.3.4 | MIT |
+| @rolldown/binding-linux-arm-gnueabihf | 1.3.4 | MIT |
+| @rolldown/binding-linux-arm64-gnu | 1.3.4 | MIT |
+| @rolldown/binding-linux-arm64-musl | 1.3.4 | MIT |
+| @rolldown/binding-linux-ppc64-gnu | 1.3.4 | MIT |
+| @rolldown/binding-linux-s390x-gnu | 1.3.4 | MIT |
+| @rolldown/binding-linux-x64-gnu | 1.3.4 | MIT |
+| @rolldown/binding-linux-x64-musl | 1.3.4 | MIT |
+| @rolldown/binding-openharmony-arm64 | 1.3.4 | MIT |
+| @rolldown/binding-wasm32-wasi | 1.3.4 | MIT |
+| @rolldown/binding-win32-arm64-msvc | 1.3.4 | MIT |
+| @tailwindcss/oxide-android-arm64 | 4.3.5 | MIT |
+| @tailwindcss/oxide-darwin-arm64 | 4.3.5 | MIT |
+| @tailwindcss/oxide-darwin-x64 | 4.3.5 | MIT |
+| @tailwindcss/oxide-freebsd-x64 | 4.3.5 | MIT |
+| @tailwindcss/oxide-linux-arm-gnueabihf | 4.3.5 | MIT |
+| @tailwindcss/oxide-linux-arm64-gnu | 4.3.5 | MIT |
+| @tailwindcss/oxide-linux-arm64-musl | 4.3.5 | MIT |
+| @tailwindcss/oxide-linux-x64-gnu | 4.3.5 | MIT |
+| @tailwindcss/oxide-linux-x64-musl | 4.3.5 | MIT |
+| @tailwindcss/oxide-win32-arm64-msvc | 4.3.5 | MIT |
+| @unrs/resolver-binding-android-arm-eabi | 1.13.0 | MIT |
+| @unrs/resolver-binding-android-arm64 | 1.13.0 | MIT |
+| @unrs/resolver-binding-darwin-arm64 | 1.13.0 | MIT |
+| @unrs/resolver-binding-darwin-x64 | 1.13.0 | MIT |
+| @unrs/resolver-binding-freebsd-x64 | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-arm-gnueabihf | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-arm-musleabihf | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-arm64-gnu | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-arm64-musl | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-loong64-gnu | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-loong64-musl | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-ppc64-gnu | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-riscv64-gnu | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-riscv64-musl | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-s390x-gnu | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-x64-gnu | 1.13.0 | MIT |
+| @unrs/resolver-binding-linux-x64-musl | 1.13.0 | MIT |
+| @unrs/resolver-binding-openharmony-arm64 | 1.13.0 | MIT |
+| @unrs/resolver-binding-win32-arm64-msvc | 1.13.0 | MIT |
+| @unrs/resolver-binding-win32-ia32-msvc | 1.13.0 | MIT |
+| fsevents | 2.3.3 | MIT |
+| lightningcss-android-arm64 | 1.33.0 | MPL-2.0 |
+| lightningcss-darwin-arm64 | 1.33.0 | MPL-2.0 |
+| lightningcss-darwin-x64 | 1.33.0 | MPL-2.0 |
+| lightningcss-freebsd-x64 | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-arm-gnueabihf | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-arm64-gnu | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-arm64-musl | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-x64-gnu | 1.33.0 | MPL-2.0 |
+| lightningcss-linux-x64-musl | 1.33.0 | MPL-2.0 |
+| lightningcss-win32-arm64-msvc | 1.33.0 | MPL-2.0 |
