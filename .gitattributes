@@ -1,0 +1,4 @@
+public/statements/*.pdf binary
+public/statements/*.xlsx binary
+public/statements/*.csv text eol=lf
+infra/home/*.sh text eol=lf

@@ -1,0 +1,24 @@
+# Used only by the synthetic owner rehearsal, in its own randomly named project.
+# No published relay, production kit, database socket or host network for the browser.
+services:
+  web:
+    networks: !reset []
+    network_mode: none
+  review:
+    profiles: [manual]
+    network_mode: service:web
+    image: ${HOME_IMAGE:?}
+    pull_policy: never
+    user: "10001:10001"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=160m,mode=1777"]
+    environment:
+      HOME: /tmp
+    volumes:
+      - ../../tests/owner-rehearsal.mjs:/app/tests/owner-rehearsal.mjs:ro
+      - ../../scripts/desktop-session.mjs:/app/scripts/desktop-session.mjs:ro
+    command: ["tests/owner-rehearsal.mjs"]
+    ulimits:
+      core: 0

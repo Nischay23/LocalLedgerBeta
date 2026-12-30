@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "../styles/tokens.css";
+@import "../styles/interface.css";
+@import "../styles/motion.css";
+@import "../styles/product.css";
+@import "../styles/workspace-motion.css";
+@import "../styles/reactor.css";
+
+/* Tailwind's spacing unit is set to 8px so every numeric utility (p-1, gap-2, ...) is a
+   multiple of the 8-point scale; half steps (p-0.5) give 4px where really needed. */
+@theme inline {
+  --spacing: 0.5rem;
+
+  --color-canvas: var(--jv-canvas);
+  --color-surface: var(--jv-surface);
+  --color-sunken: var(--jv-surface-sunken);
+  --color-line: var(--jv-border);
+  --color-fg: var(--jv-fg);
+  --color-muted: var(--jv-fg-muted);
+  --color-primary: var(--jv-primary);
+  --color-primary-fg: var(--jv-primary-fg);
+  --color-primary-hover: var(--jv-primary-hover);
+  --color-focus: var(--jv-focus);
+
+  --color-success-bg: var(--jv-success-bg);
+  --color-success-fg: var(--jv-success-fg);
+  --color-warning-bg: var(--jv-warning-bg);
+  --color-warning-fg: var(--jv-warning-fg);
+  --color-danger-bg: var(--jv-danger-bg);
+  --color-danger-fg: var(--jv-danger-fg);
+  --color-info-bg: var(--jv-info-bg);
+  --color-info-fg: var(--jv-info-fg);
+  --color-neutral-bg: var(--jv-neutral-bg);
+  --color-neutral-fg: var(--jv-neutral-fg);
+
+  --radius-sm: var(--jv-radius-sm);
+  --radius-md: var(--jv-radius-md);
+  --radius-lg: var(--jv-radius-lg);
+
+  /* Locally bundled OFL fonts. */
+  --font-sans:
+    "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Type scale */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.25rem;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.45rem;
+  --text-lead: 1.125rem;
+  --text-lead--line-height: 1.75rem;
+  --text-title: 1.25rem;
+  --text-title--line-height: 2rem;
+  --text-display: 2.25rem;
+  --text-display--line-height: 2.5rem;
+}
+
+html {
+  background: var(--jv-canvas);
+  color: var(--jv-fg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+  background: var(--jv-canvas);
+  color: var(--jv-fg);
+}
+
+/* Visible keyboard focus everywhere (WCAG 2.2 focus appearance). */
+:focus-visible {
+  outline: 3px solid var(--jv-focus);
+  outline-offset: 2px;
+}
+
+/* Honour the OS reduced-motion preference. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    /* Even a sub-frame transition creates a pending animation during reordering. */
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

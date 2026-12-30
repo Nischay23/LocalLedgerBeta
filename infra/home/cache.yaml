@@ -1,0 +1,47 @@
+# Optional home overlay. Only the web container can reach this Unix socket.
+services:
+  cache:
+    image: redis@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
+    pull_policy: never
+    user: "999:999"
+    network_mode: none
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+    entrypoint: ["redis-server"]
+    command:
+      [
+        "--port",
+        "0",
+        "--unixsocket",
+        "/data/assets.sock",
+        "--unixsocketperm",
+        "660",
+        "--save",
+        "",
+        "--appendonly",
+        "no",
+        "--maxmemory",
+        "24mb",
+        "--maxmemory-policy",
+        "allkeys-lru",
+        "--maxclients",
+        "96",
+      ]
+    volumes: ["assets:/data"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "-s", "/data/assets.sock", "ping"]
+      interval: 15s
+      start_period: 5s
+      timeout: 3s
+      retries: 3
+    logging:
+      driver: local
+      options: { max-size: "1m", max-file: "2" }
+  web:
+    environment:
+      JARVIS_ASSET_SOCKET: /run/asset-cache/assets.sock
+    volumes: ["assets:/run/asset-cache:ro"]
+volumes:
+  assets: {}

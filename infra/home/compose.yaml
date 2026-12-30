@@ -1,0 +1,154 @@
+x-runtime: &runtime
+  image: ${HOME_IMAGE:?}
+  pull_policy: never
+  user: "2:999"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=80m,mode=1777"]
+  environment: &env
+    JARVIS_DATABASE: ${HOME_DB:?}
+  logging:
+    driver: local
+    options: { max-size: "5m", max-file: "3" }
+  stop_grace_period: 45s
+  ulimits:
+    core: 0
+services:
+  db:
+    image: postgres:17
+    pull_policy: never
+    network_mode: none
+    user: "999:999"
+    environment: *env
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=64m,mode=1777"]
+    stop_signal: SIGINT
+    stop_grace_period: 60s
+    restart: unless-stopped
+    entrypoint: ["sh", "/database.sh", "${HOME_MODE:?}"]
+    volumes:
+      - pg:/var/lib/postgresql/data
+      - socket:/var/run/postgresql
+      - ./database.sh:/database.sh:ro
+      - ../../prisma/migrations:/migrations:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-U", "postgres", "-d", "postgres"]
+      interval: 5s
+      timeout: 4s
+      retries: 10
+  web:
+    <<: *runtime
+    networks: [front]
+    user: "1:999"
+    restart: unless-stopped
+    depends_on: &depends
+      db: { condition: service_healthy }
+    environment:
+      <<: *env
+      APP_BASE_URL: https://localhost:8443
+    volumes:
+      - socket:/run/postgresql:ro
+      - web:/run/credentials:ro
+    healthcheck:
+      test: ["CMD", "node", "infra/smoke.mjs"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+  relay:
+    <<: *runtime
+    environment:
+      HOME_CA: ${HOME_CA:-unavailable}
+    user: "10001:10001"
+    networks: [published, front]
+    depends_on:
+      web: { condition: service_healthy }
+    restart: unless-stopped
+    ports: ["127.0.0.1:8443:18443"]
+    volumes: ["./relay.mjs:/relay.mjs:ro"]
+    command: ["/relay.mjs"]
+    healthcheck:
+      test: ["CMD", "node", "/relay.mjs", "probe"]
+      interval: 30s
+      timeout: 6s
+      retries: 3
+      start_period: 10s
+  worker:
+    <<: *runtime
+    network_mode: none
+    restart: unless-stopped
+    depends_on: *depends
+    user: "5:999"
+    command: ["sync.cjs"]
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777
+      - /run/jarvis-worker:rw,noexec,nosuid,nodev,size=1m,uid=5,gid=999,mode=0700
+    volumes:
+      - socket:/run/postgresql:ro
+      - worker:/run/credentials:ro
+    healthcheck:
+      test: ["CMD", "node", "infra/smoke.mjs", "worker"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 60s
+  init:
+    <<: *runtime
+    network_mode: none
+    profiles: [manual]
+    user: "0:0"
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    command: ["home/operate.mjs", "init"]
+    volumes:
+      - web:/web
+      - worker:/worker
+      - admin:/admin
+      - ${HOME_KIT:?}:/kit
+  enroll:
+    <<: *runtime
+    profiles: [manual]
+    network_mode: none
+    user: "0:0"
+    cap_add: [CHOWN, DAC_OVERRIDE]
+    command: ["home/operate.mjs", "enroll"]
+    volumes:
+      - web:/web
+      - ${HOME_KIT:?}/remote:/kit
+  admin:
+    <<: *runtime
+    network_mode: none
+    profiles: [manual]
+    environment:
+      <<: *env
+      CREDENTIALS_DIRECTORY: /admin
+    volumes:
+      - socket:/run/postgresql:ro
+      - admin:/admin:ro
+      - ${HOME_PRIMARY:?}:/primary
+      - ${HOME_COPIES:?}:/copies
+  drill:
+    <<: *runtime
+    network_mode: none
+    profiles: [manual]
+    command: ["/app/drill.mjs"]
+    volumes:
+      - socket:/run/postgresql:ro
+      - ${HOME_ARCHIVE:?}:/snapshot.jvb:ro
+      - ./drill.mjs:/app/drill.mjs:ro
+networks:
+  published:
+    ipam:
+      config: [{ subnet: "10.239.${HOME_RELAY_NET:?}.0/28" }]
+  front:
+    internal: true
+    ipam:
+      config: [{ subnet: "10.239.${HOME_WEB_NET:?}.0/28" }]
+volumes:
+  pg: {}
+  socket: {}
+  web: {}
+  worker: {}
+  admin: {}

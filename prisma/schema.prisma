@@ -1,0 +1,154 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "esm"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String     @id @default(uuid()) @db.Uuid
+  username     String     @unique
+  passwordHash String
+  recovery     Recovery?
+  workspace    Workspace?
+  sessions     Session[]
+}
+
+model Session {
+  digest     String   @id
+  userId     String   @db.Uuid
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lastSeenAt DateTime @default(now()) @db.Timestamptz(3)
+  expiresAt  DateTime @db.Timestamptz(3)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Attempt {
+  bucket    String   @id
+  count     Int
+  expiresAt DateTime @db.Timestamptz(3)
+}
+
+model Workspace {
+  id            String          @id @default(uuid()) @db.Uuid
+  ownerId       String          @unique @db.Uuid
+  owner         User            @relation(fields: [ownerId], references: [id], onDelete: Restrict)
+  source        SourceRecord?
+  accounts      Account[]
+  conversations Conversation[]
+  documents     VaultDocument[]
+  imports       ImportBatch[]
+  portfolio     PortfolioBook?
+  planning      PlanningBook?
+  connectors    ConnectorBook?
+}
+
+// One immutable synthetic import per workspace for this release.
+model SourceRecord {
+  workspaceId String    @id @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  snapshot    Json
+  importedAt  DateTime  @default(now()) @db.Timestamptz(3)
+}
+
+model Account {
+  workspaceId  String        @db.Uuid
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  id           String
+  details      Json
+  transactions LedgerEntry[]
+
+  @@id([workspaceId, id])
+}
+
+model LedgerEntry {
+  workspaceId String  @db.Uuid
+  id          String
+  accountId   String
+  account     Account @relation(fields: [workspaceId, accountId], references: [workspaceId, id], onDelete: Restrict)
+  amountMinor BigInt?
+  currency    String? @db.Char(3)
+  details     Json
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, accountId])
+}
+
+model Conversation {
+  workspaceId String    @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  id          String    @default(uuid()) @db.Uuid
+  question    String
+  reply       Json
+  pinned      Boolean   @default(false)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@id([workspaceId, id])
+  @@index([workspaceId, createdAt])
+}
+
+model Recovery {
+  userId    String   @id @db.Uuid
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  digest    String
+  expiresAt DateTime @db.Timestamptz(3)
+}
+
+model VaultDocument {
+  workspaceId String    @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  id          String    @default(uuid()) @db.Uuid
+  payload     Json
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@id([workspaceId, id])
+}
+
+model ImportBatch {
+  workspaceId String    @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  id          String    @default(uuid()) @db.Uuid
+  fingerprint String
+  payload     Json
+  original    Json?
+  attempts    Int       @default(1)
+  createdAt   DateTime  @default(now()) @db.Timestamptz(3)
+
+  @@id([workspaceId, id])
+  @@unique([workspaceId, fingerprint])
+}
+
+model PortfolioBook {
+  workspaceId String    @id @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  revision    Int
+  payload     Json
+}
+
+model PlanningBook {
+  workspaceId String    @id @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  revision    Int
+  payload     Json
+}
+
+model ConnectorBook {
+  workspaceId String    @id @db.Uuid
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Restrict)
+  revision    Int
+  payload     Json
+  wakeAt      DateTime? @db.Timestamptz(3)
+  writerXid   BigInt?
+
+  @@index([wakeAt])
+}
+
+model SessionAuthority {
+  id       Int    @id
+  verifier String
+}

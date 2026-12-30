@@ -1,0 +1,109 @@
+/*
+ * Design tokens (docs/09-UX-UI-DESIGN-SYSTEM.md). Raw values live here as CSS variables.
+ * Light is the default; dark applies via the OS preference or an explicit data-theme attribute
+ *. The dark values appear twice (attribute + media query) and a
+ * unit test asserts both copies are identical, and that every text/background pair meets
+ * WCAG 2.2 AA contrast (4.5:1 text, 3:1 focus indicator).
+ */
+:root {
+  color-scheme: light;
+
+  --jv-canvas: #faf8f3;
+  --jv-surface: #fffefb;
+  --jv-surface-sunken: #f1f0ea;
+  --jv-border: #d8dbd6;
+  --jv-fg: #162b34;
+  --jv-fg-muted: #4c626d;
+
+  --jv-primary: #005e72;
+  --jv-primary-fg: #fffefb;
+  --jv-primary-hover: #005367;
+  --jv-focus: #006f85;
+  --jv-equity: #915600;
+  --jv-deposit: #536c80;
+
+  --jv-success-bg: #dcfce7;
+  --jv-success-fg: #14532d;
+  --jv-warning-bg: #fef3c7;
+  --jv-warning-fg: #78350f;
+  --jv-danger-bg: #fee2e2;
+  --jv-danger-fg: #7f1d1d;
+  --jv-info-bg: #d7f1f5;
+  --jv-info-fg: #084d63;
+  --jv-neutral-bg: #edf4f1;
+  --jv-neutral-fg: #1c303d;
+
+  /* 8-point spacing scale */
+  --jv-space-1: 0.5rem;
+  --jv-space-2: 1rem;
+  --jv-space-3: 1.5rem;
+  --jv-space-4: 2rem;
+  --jv-space-5: 2.5rem;
+  --jv-space-6: 3rem;
+  --jv-space-8: 4rem;
+  --jv-space-10: 5rem;
+
+  --jv-radius-sm: 0.5rem;
+  --jv-radius-md: 0.75rem;
+  --jv-radius-lg: 1rem;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --jv-canvas: #000000;
+  --jv-surface: #0b1117;
+  --jv-surface-sunken: #101c25;
+  --jv-border: #1b2a35;
+  --jv-fg: #e6f1f7;
+  --jv-fg-muted: #8ba1b1;
+
+  --jv-primary: #4fd8f0;
+  --jv-primary-fg: #041820;
+  --jv-primary-hover: #8ee9f6;
+  --jv-focus: #82e5f4;
+  --jv-equity: #f2b441;
+  --jv-deposit: #96abbf;
+
+  --jv-success-bg: #10332f;
+  --jv-success-fg: #3cd68c;
+  --jv-warning-bg: #382b1c;
+  --jv-warning-fg: #f2b441;
+  --jv-danger-bg: #450a0a;
+  --jv-danger-fg: #ff9a9a;
+  --jv-info-bg: #092e39;
+  --jv-info-fg: #82e5f4;
+  --jv-neutral-bg: #1c303d;
+  --jv-neutral-fg: #d1d5db;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --jv-canvas: #000000;
+    --jv-surface: #0b1117;
+    --jv-surface-sunken: #101c25;
+    --jv-border: #1b2a35;
+    --jv-fg: #e6f1f7;
+    --jv-fg-muted: #8ba1b1;
+
+    --jv-primary: #4fd8f0;
+    --jv-primary-fg: #041820;
+    --jv-primary-hover: #8ee9f6;
+    --jv-focus: #82e5f4;
+    --jv-equity: #f2b441;
+    --jv-deposit: #96abbf;
+
+    --jv-success-bg: #10332f;
+    --jv-success-fg: #3cd68c;
+    --jv-warning-bg: #382b1c;
+    --jv-warning-fg: #f2b441;
+    --jv-danger-bg: #450a0a;
+    --jv-danger-fg: #ff9a9a;
+    --jv-info-bg: #092e39;
+    --jv-info-fg: #82e5f4;
+    --jv-neutral-bg: #1c303d;
+    --jv-neutral-fg: #d1d5db;
+  }
+}

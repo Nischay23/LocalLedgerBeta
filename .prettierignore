@@ -1,0 +1,12 @@
+node_modules
+android-companion/app/build/
+.agents/skills/unslop/
+.next
+out
+coverage
+pnpm-lock.yaml
+docs
+*.md
+src/generated/prisma
+private-data
+uploads

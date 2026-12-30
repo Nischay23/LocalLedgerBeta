@@ -1,0 +1,321 @@
+/* Interaction feedback uses the same palette and hit targets in both themes. */
+/* Fade between two fixed snapshots without repainting individual controls. */
+:root[data-theme-reveal]::view-transition {
+  pointer-events: none;
+}
+:root[data-theme-reveal]::view-transition-group(root) {
+  animation: none;
+}
+:root[data-theme-reveal]::view-transition-old(root),
+:root[data-theme-reveal]::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-theme-reveal]::view-transition-new(root) {
+    animation: theme-reveal 560ms cubic-bezier(0.3, 0.08, 0.24, 1) both;
+  }
+  @keyframes theme-reveal {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+}
+/* Keep borders, the glyph and form controls on the same palette as their surface. */
+:root[data-theme-reveal] body * {
+  transition: none !important;
+}
+:root {
+  --settle: cubic-bezier(0.2, 0.78, 0.2, 1);
+  --spring: var(--settle);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .statement-preview,
+  .answer .evidence,
+  .screen-controls[open] nav {
+    animation: reveal 180ms var(--settle) both;
+  }
+  .screen-controls summary::after {
+    transition: rotate 180ms var(--settle);
+  }
+  .screen-controls[open] summary::after {
+    rotate: 180deg;
+  }
+}
+.theme-control {
+  display: grid;
+  place-items: center;
+  gap: 0;
+  min-height: 44px;
+  width: 44px;
+}
+.theme-control svg {
+  grid-area: 1/1;
+}
+[data-theme="dark"] .theme-control .lucide-moon,
+[data-theme="light"] .theme-control .lucide-sun {
+  opacity: 0;
+  transform: rotate(-95deg) scale(0.34);
+}
+.workspace-link,
+main details > summary {
+  min-height: 44px;
+}
+.rail nav {
+  position: relative;
+}
+/* Keep both options stationary while the selected surface slides underneath. */
+@supports selector(:has(*)) {
+  .dataset ul {
+    display: grid;
+    position: relative;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dataset ul::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 5px);
+    border-radius: 10px;
+    background: var(--jv-surface);
+    box-shadow: 0 2px 6px #0001;
+    pointer-events: none;
+  }
+  .dataset ul:has(li:last-child [aria-current="true"])::before {
+    translate: calc(100% + 2px) 0;
+  }
+  .dataset li {
+    position: relative;
+  }
+  .dataset a[aria-current="true"] {
+    background: transparent;
+    box-shadow: none;
+  }
+  .dataset li a {
+    min-height: 44px;
+  }
+}
+.rail nav[data-marker]::before,
+.mobile-dock[data-marker]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  background: var(--jv-primary);
+  border-radius: 10px;
+  box-shadow: 0 0 12px var(--wash);
+  z-index: 1;
+}
+.rail nav[data-marker]::before {
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 22px;
+  translate: 0 calc(var(--mark-y) - 11px);
+}
+.mobile-dock[data-marker]::before {
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 30px;
+  translate: calc(var(--mark-x) - 15px) 0;
+}
+.rail nav[data-marker] [aria-current="page"]::after {
+  display: none;
+}
+main .statement-drop {
+  display: block;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--jv-border);
+  border-radius: 14px;
+  background: var(--jv-surface-sunken);
+}
+.statement-drop[data-dragging="true"],
+.statement-drop:focus-within {
+  border-color: var(--jv-primary);
+  box-shadow: inset 0 0 0 1px var(--jv-primary);
+  background: var(--wash);
+}
+.drop-hint {
+  color: var(--jv-primary);
+  font-size: 13px;
+  margin-left: 4px;
+}
+.holding-list button[aria-pressed="true"] {
+  box-shadow: inset 3px 0 var(--jv-primary);
+}
+#investments button[aria-pressed="true"] .lucide-star {
+  fill: currentColor;
+  color: var(--jv-primary);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .dataset ul::before,
+  .rail nav::before,
+  .mobile-dock::before {
+    transition: translate 290ms var(--settle);
+  }
+  .theme-control svg {
+    transition:
+      opacity 160ms,
+      transform 330ms var(--spring);
+  }
+  /* Switch text and surfaces together. Mid-transition colors lose contrast across themes. */
+  .jv-button,
+  .workspace-link,
+  .theme-control,
+  .holding-list button,
+  .statement-drop {
+    transition:
+      translate 220ms var(--settle),
+      scale 240ms var(--spring),
+      box-shadow 190ms,
+      border-color 190ms;
+  }
+  .jv-button:not(:disabled):active,
+  .theme-control:active,
+  .workspace-link:active,
+  .holding-list button:active {
+    scale: 0.967 0.94;
+    transition-duration: 75ms;
+    transform: none;
+  }
+  .statement-drop[data-dragging="true"] {
+    scale: 1.012;
+  }
+  @supports selector(details::details-content) and (interpolate-size: allow-keywords) {
+    main details::details-content {
+      interpolate-size: allow-keywords;
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition:
+        block-size 240ms var(--settle),
+        opacity 150ms ease,
+        content-visibility 240ms allow-discrete;
+    }
+    main details[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+      overflow-clip-margin: 6px;
+    }
+    main details[open] > :not(summary) {
+      animation: none;
+    }
+  }
+  .enter-next,
+  .enter-previous,
+  .undo-reveal {
+    animation: holding-in 250ms var(--settle);
+  }
+  .enter-previous {
+    --entry-offset: -10px;
+  }
+  .undo-reveal {
+    --entry-offset: -12px;
+    animation:
+      holding-in 320ms var(--spring),
+      restore-glow 640ms ease-out;
+    border-radius: 16px;
+  }
+  #investments .lucide-undo-2 {
+    transition: rotate 260ms var(--spring);
+  }
+  #investments button:hover .lucide-undo-2 {
+    rotate: -27deg;
+  }
+  #investments button[aria-pressed="true"] .lucide-star {
+    animation: star-pop 340ms var(--spring);
+  }
+  .amount-roll,
+  [data-panel] .text-display .tabular-nums {
+    display: inline-block;
+    animation: roll-in 310ms var(--settle);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .workspace-link[data-tracking],
+    .jv-button[data-tracking]:not(:disabled) {
+      translate: var(--pull-x) var(--pull-y);
+    }
+    .workspace-link svg:last-child {
+      transition: translate 240ms var(--spring);
+    }
+    .workspace-link:hover svg:last-child,
+    .workspace-link:focus-visible svg:last-child {
+      translate: 2px -2px;
+    }
+    .workspace-link:hover:not(:active),
+    .workspace-link:focus-visible {
+      scale: 1.035;
+    }
+    .jv-button:not(:disabled):hover:not(:active) {
+      transform: none;
+      scale: 1.018;
+    }
+    .jv-button.bg-primary:not(:disabled):hover {
+      box-shadow:
+        var(--edge),
+        0 8px 20px var(--wash);
+    }
+    :is(.metric-card, [data-panel="available"], [data-panel="networth"])::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(
+        240px circle at var(--light-x, 50%) var(--light-y, 50%),
+        color-mix(in srgb, var(--tint) 11%, transparent),
+        transparent
+      );
+      opacity: 0;
+      transition: opacity 200ms;
+    }
+    :is(.metric-card, [data-panel="available"], [data-panel="networth"])[data-tracking]::after {
+      opacity: 1;
+    }
+  }
+}
+@keyframes roll-in {
+  from {
+    opacity: 0.25;
+    translate: 0 0.32em;
+    transform: perspective(220px) rotateX(-22deg);
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    transform: none;
+  }
+}
+@keyframes holding-in {
+  from {
+    opacity: 0.45;
+    translate: var(--entry-offset, 10px) 0;
+  }
+}
+@keyframes restore-glow {
+  from {
+    box-shadow: 0 0 0 4px var(--wash);
+    background: var(--wash);
+  }
+}
+@keyframes star-pop {
+  from {
+    rotate: -30deg;
+    scale: 0.55;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .jv-button:not(:disabled):active,
+  .theme-control:active {
+    transform: none;
+  }
+}
