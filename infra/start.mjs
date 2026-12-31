@@ -16,13 +16,16 @@ async function start() {
   const port = Number(new URL(process.env.APP_BASE_URL).port || 443);
   const app = next({ dev: false, hostname, port });
   const handler = app.getRequestHandler();
-  const server = edge(
-    process.env.JARVIS_ASSET_SOCKET
-      ? (await import("./../home/assets.mjs")).withAssets(handler, process.env.JARVIS_ASSET_SOCKET)
-      : handler,
-  );
-  const release = await acquireWebLock(process.env.JARVIS_DATABASE, () => {
-    console.error("security.web_lock_lost");
+  const serve = process.env.JARVIS_ASSET_SOCKET
+    ? (await import("./../home/assets.mjs")).withAssets(handler, process.env.JARVIS_ASSET_SOCKET)
+    : handler;
+  const server = edge((req, res) => {
+    if (release.ready()) return serve(req, res);
+    res.writeHead(503, { "Cache-Control": "no-store", Connection: "close" });
+    res.end();
+  });
+  const release = await acquireWebLock(process.env.JARVIS_DATABASE, (reason) => {
+    console.error("security.web_lock_lost", reason);
     process.exit(1);
   });
   try {

@@ -1,5 +1,6 @@
 import { statementRequestLimit } from "@/modules/imports/templates";
 import { privateMode } from "@/server/private";
+import { assertIsolation, database } from "@/server/db";
 import { phoneCommand, phoneReview, inbox } from "@/server/phone";
 import { importCommand, ingestion } from "@/server/imports";
 import { policyDocument, reviewPolicy } from "@/server/planning";
@@ -26,6 +27,27 @@ import {
 } from "@/server/workspace";
 
 export const runtime = "nodejs";
+export async function HEAD(req: NextRequest) {
+  const h = req.headers;
+  if (
+    !privateMode() ||
+    !process.env.JARVIS_EDGE_PROOF ||
+    h.get("x-jarvis-edge") !== process.env.JARVIS_EDGE_PROOF ||
+    !h.get("x-jarvis-identity") ||
+    !/^[a-f0-9]{64}$/.test(h.get("x-jarvis-device") ?? "") ||
+    h.get("origin") !== process.env.APP_BASE_URL ||
+    h.get("host") !== "localhost:8443" ||
+    req.nextUrl.search ||
+    h.has("cookie")
+  )
+    return new NextResponse(null, { status: 403 });
+  try {
+    await database().$transaction(assertIsolation);
+    return new NextResponse(null, { status: 204, headers: { "Cache-Control": "no-store" } });
+  } catch {
+    return new NextResponse(null, { status: 503, headers: { "Cache-Control": "no-store" } });
+  }
+}
 const command = z.union([
   credentials.extend({ op: z.literal("login") }),
   z.strictObject({ op: z.literal("logout") }),

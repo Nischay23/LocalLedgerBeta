@@ -51,7 +51,9 @@
   "pnpm": {
     "overrides": {
       "@prisma/config>effect": "3.22.1",
-      "prisma>mysql2": "3.25.0"
+      "prisma>mysql2": "3.25.0",
+      "js-yaml@4": "4.3.3",
+      "minimatch@11": "11.0.25"
     }
   },
   "license": "UNLICENSED"

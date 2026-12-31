@@ -45,41 +45,61 @@ export function sessionCookie(headers) {
 export function desktopRequest({ pfx, passphrase, ca }, password, cookie) {
   const login = password !== undefined;
   if (login === !!cookie || (login && !/^[a-f0-9]{64}$/.test(password))) throw Error();
-  return new Promise((resolve, reject) => {
-    const req = request(
-      {
-        hostname: "127.0.0.1",
-        port: 8443,
-        servername: "localhost",
-        agent: false,
-        minVersion: "TLSv1.3",
-        rejectUnauthorized: true,
-        ca,
-        pfx,
-        passphrase,
-        path: "/api/private",
-        method: "POST",
-        headers: {
-          host: "localhost:8443",
-          origin,
-          "content-type": "application/json",
-          ...(cookie ? { cookie: name + "=" + cookie.value } : {}),
+  // Prime the private API and check database isolation before submitting a password.
+  const send = (preflight) =>
+    new Promise((resolve, reject) => {
+      const req = request(
+        {
+          hostname: "127.0.0.1",
+          port: 8443,
+          servername: "localhost",
+          agent: false,
+          minVersion: "TLSv1.3",
+          rejectUnauthorized: true,
+          ca,
+          pfx,
+          passphrase,
+          path: "/api/private",
+          method: preflight ? "HEAD" : "POST",
+          headers: {
+            host: "localhost:8443",
+            origin,
+            "content-type": "application/json",
+            ...(cookie ? { cookie: name + "=" + cookie.value } : {}),
+          },
         },
-      },
-      (res) => {
-        res.on("error", reject);
-        res.resume();
-        if (!res.socket.authorized || res.statusCode !== 200) return reject(Error());
-        try {
-          resolve(login ? sessionCookie(res.headers["set-cookie"]) : undefined);
-        } catch {
-          reject(Error());
-        }
-      },
-    );
-    req.on("error", reject).setTimeout(10000, () => req.destroy(Error()));
-    req.end(
-      JSON.stringify(login ? { op: "login", username: "owner", password } : { op: "logout" }),
-    );
-  });
+        (res) => {
+          res.on("error", reject);
+          res.resume();
+          if (!res.socket.authorized) return reject(Error());
+          if (preflight) {
+            if (res.headers["set-cookie"]) return reject(Error());
+            return resolve(res.statusCode);
+          }
+          if (res.statusCode !== 200) return reject(Error());
+          try {
+            resolve(login ? sessionCookie(res.headers["set-cookie"]) : undefined);
+          } catch {
+            reject(Error());
+          }
+        },
+      );
+      req.on("error", reject).setTimeout(10000, () => req.destroy(Error()));
+      if (preflight) {
+        req.end();
+        return;
+      }
+      req.end(
+        JSON.stringify(login ? { op: "login", username: "owner", password } : { op: "logout" }),
+      );
+    });
+  return login ? afterReadiness(send) : send(false);
+}
+
+export async function afterReadiness(send) {
+  const status = await send(true);
+  const ready = status === 503 ? await send(true) : status;
+  // The previous pinned release exposes only POST and answers HEAD with 405.
+  if (ready !== 204 && ready !== 405) throw Error("Private app unavailable");
+  return send(false);
 }

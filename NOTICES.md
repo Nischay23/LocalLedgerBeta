@@ -1,6 +1,6 @@
 # Third-party inventory · preparation only
 
-This source-only beta is not cleared for distribution. The first-party source has no public redistribution grant. A licence inventory is not a legal opinion. Review upstream notices before distributing any change. No third-party dependency binaries, base images, Redis, browser, model weights, Docker Desktop or inference engine are bundled in the source installer.
+This self-hosted beta provides source only. Redistribution of packaged binaries has not been reviewed. The first-party source has no public redistribution grant. A licence inventory is not a legal opinion. Review upstream notices before distributing any change. No third-party dependency binaries, base images, Redis, browser, model weights, Docker Desktop or inference engine are bundled in the source installer.
 
 The bundled Chakra Petch and IBM Plex Sans font files retain their original licence and copyright text in prototypes/reactor/fonts. Two community UI adaptations were replaced with original evidence lists and reconciliation tables. No borrowed community demo files, screenshots or generated model assets are included.
 
@@ -52,7 +52,7 @@ The lockfile pins 656 package versions. The first table covers 542 installed ver
 | @humanwhocodes/retry | 0.4.3 | Apache-2.0 | Included upstream |
 | @img/colour | 1.1.0 | MIT | Included upstream |
 | @img/sharp-win32-x64 | 0.35.6 | Apache-2.0 AND LGPL-3.0-or-later | Included upstream |
-| @isaacs/nonrecursive-glob-match | 1.1.0 | BlueOak-1.0.0 | Included upstream |
+| @isaacs/nonrecursive-glob-match | 1.1.14 | BlueOak-1.0.0 | Included upstream |
 | @jridgewell/gen-mapping | 0.3.13 | MIT | Included upstream |
 | @jridgewell/remapping | 2.3.5 | MIT | Included upstream |
 | @jridgewell/resolve-uri | 3.1.3 | MIT | Included upstream |
@@ -177,7 +177,7 @@ The lockfile pins 656 package versions. The first table covers 542 installed ver
 | baseline-browser-mapping | 2.11.40 | Apache-2.0 | Included upstream |
 | better-result | 2.10.0 | MIT | Included upstream |
 | brace-expansion | 1.1.22 | MIT | Included upstream |
-| brace-expansion | 5.1.0 | MIT | Included upstream |
+| brace-expansion | 5.1.6 | MIT | Included upstream |
 | braces | 3.0.3 | MIT | Included upstream |
 | browserslist | 4.29.6 | MIT | Included upstream |
 | c12 | 3.3.4 | MIT | Included upstream |
@@ -362,7 +362,7 @@ The lockfile pins 656 package versions. The first table covers 542 installed ver
 | iterator.prototype | 1.1.5 | MIT | Included upstream |
 | jiti | 2.7.0 | MIT | Included upstream |
 | js-tokens | 4.0.0 | MIT | Included upstream |
-| js-yaml | 4.3.2 | MIT | Included upstream |
+| js-yaml | 4.3.3 | MIT | Included upstream |
 | jsesc | 3.1.0 | MIT | Included upstream |
 | json-buffer | 3.0.1 | MIT | Included upstream |
 | json-schema-traverse | 0.4.1 | MIT | Included upstream |
@@ -390,7 +390,7 @@ The lockfile pins 656 package versions. The first table covers 542 installed ver
 | math-intrinsics | 1.1.0 | MIT | Included upstream |
 | merge2 | 1.4.1 | MIT | Included upstream |
 | micromatch | 4.0.8 | MIT | Included upstream |
-| minimatch | 11.0.13 | BlueOak-1.0.0 | Included upstream |
+| minimatch | 11.0.25 | BlueOak-1.0.0 | Included upstream |
 | minimatch | 3.1.5 | ISC | Included upstream |
 | minimist | 1.2.8 | MIT | Included upstream |
 | ms | 2.1.3 | MIT | Included upstream |
