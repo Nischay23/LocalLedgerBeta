@@ -1,6 +1,14 @@
 import { request } from "node:https";
 
 export const origin = "https://localhost:8443";
+// A real navigation proves Edge trusts the pinned server. The signed-out
+// preview needs no scripts, fonts, data requests or speculative downloads.
+export function allowedDesktopRequest(url, type, probing) {
+  const target = new URL(url);
+  return (
+    target.origin === origin && (!probing || (type === "document" && target.href === origin + "/"))
+  );
+}
 const name = "__Host-jarvis";
 
 // Edge must independently trust the same leaf seen on the pinned local connection.
@@ -84,7 +92,9 @@ export function desktopRequest({ pfx, passphrase, ca }, password, cookie) {
           }
         },
       );
-      req.on("error", reject).setTimeout(10000, () => req.destroy(Error()));
+      req
+        .on("error", reject)
+        .setTimeout(10000, () => req.destroy(Object.assign(Error(), { code: "ETIMEDOUT" })));
       if (preflight) {
         req.end();
         return;

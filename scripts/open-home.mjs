@@ -3,8 +3,15 @@ import { chromium } from "playwright-core";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { get } from "node:https";
+import { channel } from "node:diagnostics_channel";
 
-import { appearance, desktopRequest, matchesLocalServer, origin } from "./desktop-session.mjs";
+import {
+  allowedDesktopRequest,
+  appearance,
+  desktopRequest,
+  matchesLocalServer,
+  origin,
+} from "./desktop-session.mjs";
 
 const preview = process.argv[2] === "check";
 let browser;
@@ -64,9 +71,13 @@ try {
     serviceWorkers: "block",
     acceptDownloads: false,
   });
-  await context.route("**/*", (route) =>
-    new URL(route.request().url()).origin === origin ? route.continue() : route.abort(),
-  );
+  let probing = direct;
+  await context.route("**/*", (route) => {
+    const req = route.request();
+    return allowedDesktopRequest(req.url(), req.resourceType(), probing)
+      ? route.continue()
+      : route.abort();
+  });
   const page = await context.newPage();
   if (direct) {
     stage = "native Edge mutual TLS";
@@ -89,12 +100,38 @@ try {
       throw Error();
     await session.detach();
     await page.goto("about:blank");
+    probing = false;
     console.log("Edge confirmed a secure direct connection to the pinned local server.");
   }
   if (desktop) {
     stage = "owner session";
-    cookie = await desktopRequest(device, credentials.password);
-    delete credentials.password;
+    const done = channel("http.client.response.finish");
+    const start = channel("http.client.request.start");
+    const originTime = performance.now();
+    const started = ({ request }) => {
+      if (request?.path !== "/api/private") return;
+      stage = request.method === "HEAD" ? "checking readiness" : "submitting login";
+      if (preview) console.log("Desktop", stage, Math.round(performance.now() - originTime), "ms");
+    };
+    const report = ({ request, response }) => {
+      if (request?.path !== "/api/private") return;
+      const check = request.method === "HEAD";
+      stage = check ? "readiness" : "login response";
+      if (Number.isInteger(response?.statusCode)) {
+        failureStatus = response.statusCode >= 400 ? response.statusCode : 0;
+        if (preview) console.log("Desktop", stage, response.statusCode);
+      }
+    };
+    done.subscribe(report);
+    start.subscribe(started);
+    try {
+      cookie = await desktopRequest(device, credentials.password);
+    } finally {
+      done.unsubscribe(report);
+      start.unsubscribe(started);
+      delete credentials.password;
+    }
+    stage = "browser session";
     await context.addCookies([cookie]);
     const file = join(dirname(process.env.JARVIS_OWNER_CERT), "..", "appearance.json");
     let preferences = appearance();
@@ -216,7 +253,12 @@ try {
     });
 } catch (error) {
   // Never print Playwright traces or server bodies. They can contain private content.
-  const reason = error?.name === "TimeoutError" ? "timeout" : "failed";
+  const reason =
+    error?.name === "TimeoutError"
+      ? "timeout"
+      : ["ECONNRESET", "ECONNREFUSED", "ETIMEDOUT", "EPIPE"].includes(error?.code)
+        ? error.code
+        : "failed";
   console.error(
     "Local Edge check " +
       reason +

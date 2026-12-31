@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { EventEmitter } from "node:events";
 import { acquireWebLock } from "../infra/web-lock.mjs";
-import { afterReadiness } from "../scripts/desktop-session.mjs";
+import { afterReadiness, allowedDesktopRequest, origin } from "../scripts/desktop-session.mjs";
 
 const held = { rows: [{ held: true }] };
 const slow = () => {
@@ -98,4 +98,21 @@ test("only a readiness request can retry and rejected logins never replay", asyn
     }),
   );
   assert.deepEqual(calls, [true, true, false]);
+});
+
+test("the real certificate probe admits only the localhost document before login", () => {
+  assert.equal(allowedDesktopRequest(origin + "/", "document", true), true);
+  for (const type of ["script", "stylesheet", "image", "font", "fetch", "xhr"]) {
+    assert.equal(allowedDesktopRequest(origin + "/", "" + type, true), false);
+    assert.equal(allowedDesktopRequest(origin + "/asset", type, false), true);
+  }
+  assert.equal(allowedDesktopRequest(origin + "/api/private", "document", true), false);
+  for (const probing of [false, true]) {
+    for (const url of [
+      "http://localhost:8443/",
+      "https://localhost:8444/",
+      "https://untrusted.invalid/",
+    ])
+      assert.equal(allowedDesktopRequest(url, "document", probing), false);
+  }
 });
