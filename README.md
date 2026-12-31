@@ -16,4 +16,8 @@ Use a personal Windows 11 x64 account with PowerShell 7, Microsoft Edge, Node.js
 
 From the installation folder run `pwsh -NoProfile -File scripts/home.ps1 -Instance personal -Action Status`. Substitute Verify, Backup, Drill or Stop as needed. The drill uses a new PostgreSQL volume and preserves the encrypted original. Check for security.restore_verified. A failure means preserve the existing files and investigate before entering records. Never initialise over an older profile. A backup key must stay separate from any exported archive.
 
-No prebuilt executable is distributed. For local packaging only, Package.ps1 requires a clean repository with no remotes. Use the executable's --verify flag to check its payload without starting installation. This is an unsigned engineering build. Do not bypass SmartScreen, certificate warnings or system policy. There is no automatic public updater. Do not redistribute.
+No prebuilt executable is distributed. For local packaging only, Package.ps1 requires a clean repository with no remotes. Use the executable's --verify flag to check its payload without starting installation. This is an unsigned engineering build. Do not bypass SmartScreen, certificate warnings or system policy. There is no automatic public updater.
+
+## License
+
+Local Ledger Beta is licensed under the [MIT License](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the software. Bundled fonts and third-party packages retain their own licences. See [third-party notices](NOTICES.md).

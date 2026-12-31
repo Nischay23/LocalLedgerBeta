@@ -56,5 +56,5 @@
       "minimatch@11": "11.0.25"
     }
   },
-  "license": "UNLICENSED"
+  "license": "MIT"
 }
