@@ -170,7 +170,7 @@ export function HomeJarvis(props: Props & { sheetOnly?: boolean; overview?: bool
   const panel = <Assistant {...props} compact docked />;
   if (wide && !props.sheetOnly)
     return (
-      <aside className="home-jarvis" aria-label="Assistant assistant">
+      <aside className="home-jarvis" aria-label="Assistant">
         {panel}
       </aside>
     );
@@ -189,7 +189,7 @@ export function HomeJarvis(props: Props & { sheetOnly?: boolean; overview?: bool
         <AudioLines size={21} aria-hidden />
       </button>
       <dialog
-        aria-label="Assistant assistant"
+        aria-label="Assistant"
         className="jarvis-sheet"
         ref={sheet}
         onClose={() => setOpened(false)}
@@ -264,6 +264,7 @@ export function Assistant({
     <>
       <section id="ask" className={"jarvis-stage reactor-chat " + card}>
         <div className="core-head">
+          <Orb state={state} />
           <h2 className="text-lead font-semibold">{docked ? "Assistant" : "Ask Assistant"}</h2>
           <span className="core-status" role="status">
             {thinking
@@ -282,7 +283,6 @@ export function Assistant({
             </Link>
           )}
         </div>
-        <Orb state={state} />
         {stream && (
           <div className="live-reply">
             <div

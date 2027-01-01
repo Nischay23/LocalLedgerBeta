@@ -5,6 +5,7 @@
 @import "../styles/product.css";
 @import "../styles/workspace-motion.css";
 @import "../styles/reactor.css";
+@import "../styles/combined.css";
 
 /* Tailwind's spacing unit is set to 8px so every numeric utility (p-1, gap-2, ...) is a
    multiple of the 8-point scale; half steps (p-0.5) give 4px where really needed. */

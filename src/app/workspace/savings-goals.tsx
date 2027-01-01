@@ -87,6 +87,101 @@ function Dial({ progress, category }: { progress?: number; category: (typeof goa
   );
 }
 
+function GoalTimeline({
+  plan,
+  category,
+  select,
+  busy,
+}: {
+  plan: Plan;
+  category: (typeof goalTypes)[number];
+  select: (category: (typeof goalTypes)[number]) => void;
+  busy: boolean;
+}) {
+  const due = plan.targets
+    .map((t) => ({ t, goal: plan.goals.find((g) => g.id === "personal/" + t.category) }))
+    .sort((a, b) => (a.goal?.due ?? "9999").localeCompare(b.goal?.due ?? "9999"));
+  const allocated = plan.targets.reduce((n, t) => n + t.allocated, 0);
+  const total = plan.targets.reduce((n, t) => n + t.target, 0);
+  return (
+    <section className="goal-path" aria-label="Goal deadlines">
+      <div className="goal-path-total">
+        <p>
+          Saved across {due.length} {due.length === 1 ? "goal" : "goals"}
+        </p>
+        <strong>{rupees(allocated)}</strong>
+        <span>of {rupees(total)}</span>
+        {total > 0 && (
+          <div className="path-meter" aria-hidden="true">
+            <i style={{ width: Math.min(100, (allocated * 100) / total) + "%" }} />
+          </div>
+        )}
+      </div>
+      <div className="goal-horizon">
+        <svg
+          className="horizon-lines"
+          viewBox="0 0 760 220"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          {[
+            "M-20 232Q68 168 154 161T349 117Q406 89 489 120C543 139 661 47 745 84L780 85",
+            "M-20 220 C92 209 129 166 214 178 S360 158 430 152Q545 141 609 129T780 134",
+            "M-20 220 Q168 192 260 214Q339 222 428 184 C535 147 579 211 780 156",
+          ].map((line) => (
+            <g key={line}>
+              <path d={line + "V245H-20Z"} fill="currentColor" opacity=".055" />
+              {Array.from({ length: 13 }, (_, k) => (
+                <path
+                  key={k}
+                  d={line}
+                  stroke="currentColor"
+                  strokeWidth={k ? 0.8 : 1.5}
+                  opacity={k ? 0.36 - k * 0.024 : 0.62}
+                  transform={"translate(0 " + k * 5 + ")"}
+                />
+              ))}
+            </g>
+          ))}
+        </svg>
+        <div className="milestones" role="group" aria-label="Saved goals">
+          {due.map(({ t, goal }, i) => {
+            const title = t.name ?? t.category[0]!.toUpperCase() + t.category.slice(1);
+            const Icon = icons[t.category];
+            return (
+              <div
+                key={t.category}
+                className="milestone"
+                data-active={t.category === category}
+                style={
+                  {
+                    "--rise": due.length === 1 ? 0.5 : 1 - i / (due.length - 1),
+                  } as React.CSSProperties
+                }
+              >
+                <button
+                  type="button"
+                  aria-describedby={"deadline-" + t.category}
+                  aria-pressed={t.category === category}
+                  disabled={busy}
+                  onClick={() => select(t.category)}
+                >
+                  <Icon size={18} aria-hidden />
+                  <span>{title}</span>
+                </button>
+                <time id={"deadline-" + t.category} dateTime={goal?.due ?? undefined}>
+                  {goal?.due ? date.format(new Date(goal.due)) : "No deadline"}
+                </time>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function SavingsGoals({
   plan,
   busy,
@@ -99,6 +194,7 @@ export function SavingsGoals({
   const [category, setCategory] = useState<(typeof goalTypes)[number]>(
     plan.targets[0]?.category ?? "emergency",
   );
+  const [editing, setEditing] = useState(!plan.targets.length);
   const selected = plan.targets.find((g) => g.category === category);
   const goal = plan.goals.find((g) => g.id === "personal/" + category);
   const name = selected?.name ?? category[0]!.toUpperCase() + category.slice(1);
@@ -106,42 +202,52 @@ export function SavingsGoals({
   return (
     <div className="goal-board">
       {plan.targets.length > 0 && (
-        <div className="goal-switch" role="group" aria-label="Saved goals">
-          {plan.targets.map((t) => {
-            const Icon = icons[t.category];
-            return (
+        <>
+          <GoalTimeline
+            plan={plan}
+            category={category}
+            select={(key) => {
+              if (category !== key) setEditing(false);
+              setCategory(key);
+            }}
+            busy={busy}
+          />
+          <div className="goal-switch">
+            {selected && (
               <button
                 type="button"
-                key={t.category}
                 disabled={busy}
-                aria-pressed={category === t.category}
-                onClick={() => setCategory(t.category)}
+                onClick={() => setEditing(!editing)}
+                aria-expanded={editing}
+                aria-controls="goal-editor"
               >
-                <Icon aria-hidden size={17} />
-                {t.name ?? t.category[0]!.toUpperCase() + t.category.slice(1)}
+                {editing ? "Close editor" : "Edit goal"}
               </button>
-            );
-          })}
-          {plan.targets.length < goalTypes.length && (
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() =>
-                setCategory(goalTypes.find((c) => !plan.targets.some((t) => t.category === c))!)
-              }
-            >
-              + New goal
-            </button>
-          )}
-        </div>
+            )}
+            {plan.targets.length < goalTypes.length && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => {
+                  setEditing(true);
+                  setCategory(goalTypes.find((c) => !plan.targets.some((t) => t.category === c))!);
+                }}
+              >
+                + New goal
+              </button>
+            )}
+          </div>
+        </>
       )}
-      <div className="goal-layout">
+      <div className="goal-layout" data-editing={editing || !selected}>
         <section className="goal-focus" aria-label="Savings progress" aria-live="polite">
           <div className="goal-heading">
             <h2>{name}</h2>
             {goal && (
               <span data-status={goal.status}>
-                {goal.status === "achieved" && <CircleCheck size={15} aria-hidden />}
+                {(goal.status === "achieved" || goal.status === "on_track") && (
+                  <CircleCheck size={15} aria-hidden />
+                )}
                 {labels[goal.status]}
               </span>
             )}
@@ -199,6 +305,8 @@ export function SavingsGoals({
         </section>
         <form
           key={category + (selected?.reviewed ?? "")}
+          id="goal-editor"
+          hidden={!!selected && !editing}
           className="entry-form goal-editor"
           onSubmit={(e) => {
             e.preventDefault();

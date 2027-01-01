@@ -462,7 +462,10 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
             password.current.value = "";
           }}
         >
-          <LockKeyhole size={30} aria-hidden className="tile-icon" />
+          <div className="access-art" aria-hidden="true">
+            <Contours />
+            <LockKeyhole size={26} className="tile-icon" />
+          </div>
           <h2 className="text-title font-semibold">Private sign-in</h2>
           <p className="text-muted">Use your local account. Never enter bank credentials.</p>
           {!fixtures && (
@@ -513,7 +516,11 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
         <p>This profile contains test records. Sign out and start a new personal pilot.</p>
       ) : (
         <div className={!fixtures && route === "/" ? "command-layout" : undefined}>
-          <div className="workspace space-y-2" data-screen={fixtures ? "fixtures" : screen}>
+          <div
+            className="workspace space-y-2"
+            data-route={fixtures ? undefined : route}
+            data-screen={fixtures ? "fixtures" : screen}
+          >
             {!fixtures && (
               <p className="workspace-mode">
                 {view.plan.ownerSince ? (
@@ -600,7 +607,11 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
                 <section className="snapshot">
                   <div>
                     <h2>Net worth</h2>
-                    <strong data-missing={view.netWorth === "Unknown"}>{view.netWorth}</strong>
+                    <strong data-missing={view.netWorth === "Unknown"}>
+                      <span className="balance-value" key={view.netWorth}>
+                        {view.netWorth}
+                      </span>
+                    </strong>
                     <p>
                       {view.netWorth === "Unknown" ? (
                         "No dated balances"
@@ -617,7 +628,11 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
                   </div>
                   <div>
                     <h2>Available to spend</h2>
-                    <strong data-missing={view.available === "Unknown"}>{view.available}</strong>
+                    <strong data-missing={view.available === "Unknown"}>
+                      <span className="balance-value" key={view.available}>
+                        {view.available}
+                      </span>
+                    </strong>
                     <p>
                       {view.available === "Unknown"
                         ? "Review balances, commitments, reserve and payday."
@@ -627,7 +642,7 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
                             : "next payday") +
                           " · Recorded commitments only"}
                     </p>
-                    <Link className="inline-block py-1 text-primary underline" href="/accounts">
+                    <Link className="review-cash inline-block py-1 text-primary" href="/accounts">
                       Review cash settings
                     </Link>
                   </div>
@@ -691,6 +706,29 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
                       </ul>
                     </section>
                   </div>
+                )}
+                {view.plan.goals.length > 0 && (
+                  <section className="overview-targets">
+                    <div>
+                      <h2>Goals</h2>
+                      <Link href="/goals">
+                        View goals <ArrowUpRight size={16} aria-hidden />
+                      </Link>
+                    </div>
+                    {view.plan.goals.map((g) => (
+                      <div key={g.id}>
+                        <span>{g.name}</span>
+                        <progress
+                          aria-label={g.name + " progress"}
+                          max={10000}
+                          value={g.progress}
+                        />
+                        <b>
+                          {g.allocated} <small>of {g.target}</small>
+                        </b>
+                      </div>
+                    ))}
+                  </section>
                 )}
                 <Checklist plan={view.plan} />
                 {(view.accounts > 0 || view.entries > 0) && <PrivateLedger view={view} />}
@@ -893,7 +931,17 @@ export default function WorkspacePage({ fixtures = false }: { fixtures?: boolean
                     </label>
                   </>
                 )}
-                {!view.documents.length && <p className="empty-message">Your vault is empty.</p>}
+                {!view.documents.length && (
+                  <div className="vault-empty">
+                    <Archive size={28} aria-hidden />
+                    <p>Your vault is empty.</p>
+                    <small>
+                      {view.plan.ownerSince
+                        ? "Stored documents will appear here."
+                        : "Use the file picker above to add a test document."}
+                    </small>
+                  </div>
+                )}
                 {view.documents.map(({ id, createdAt }) => (
                   <div
                     key={id}

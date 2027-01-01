@@ -114,12 +114,16 @@ export function JournalPanel({ view, busy, run }: Props) {
           Review messages
         </Button>
       </div>
-      <p className="text-caption text-muted">
-        {journal.length} of {journalLimit.toLocaleString("en-IN")} manual entries. This limit keeps
-        the encrypted journal small enough to edit and back up. Message entries count toward it.
-        Statement rows are separate.
-        {full ? " · At capacity. Existing entries can still be edited or deleted." : ""}
-      </p>
+      <details className="ledger-capacity text-caption text-muted" open={full || undefined}>
+        <summary>
+          {journal.length} of {journalLimit.toLocaleString("en-IN")} manual entries
+        </summary>
+        <p>
+          This limit keeps the encrypted journal small enough to edit and back up. Message entries
+          count toward it. Statement rows are separate.
+          {full ? " · At capacity. Existing entries can still be edited or deleted." : ""}
+        </p>
+      </details>
       {capture && <Capture view={view} busy={busy} run={run} />}
       {open && (!full || editing) && (
         <form

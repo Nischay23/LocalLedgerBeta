@@ -1,3 +1,4 @@
+import { Landmark, CreditCard, ReceiptText, ShieldCheck, ChartPie } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { formatInstantIST, formatDate, istDate } from "@/lib/dates";
@@ -163,12 +164,26 @@ export function Register({
       />
     </label>
   );
+  const KindIcon = {
+    bank: Landmark,
+    card: CreditCard,
+    loan: ReceiptText,
+    policy: ShieldCheck,
+    holding: ChartPie,
+  }[kind];
   return (
-    <section id={kind} className="entry-form space-y-2" aria-labelledby={kind + "-title"}>
-      <h2 id={kind + "-title"}>{titles[kind]}</h2>
+    <section
+      id={kind}
+      className="entry-form register-section space-y-2"
+      aria-labelledby={kind + "-title"}
+    >
+      <h2 id={kind + "-title"}>
+        <KindIcon size={21} aria-hidden />
+        {titles[kind]}
+      </h2>
       <p className="text-caption text-muted">{guides[kind]}</p>
       {kind === "policy" && !rows.length && !active && (
-        <p>
+        <p className="cover-empty">
           No policies recorded. Start with your renewal notice. Add a cover target to see any
           shortfall and use a nickname for the nominee.
         </p>
@@ -213,7 +228,11 @@ export function Register({
         </article>
       ))}
       {!active ? (
-        <Button variant="secondary" disabled={busy} onClick={() => setActive("new")}>
+        <Button
+          variant={kind === "policy" || kind === "bank" ? "primary" : "secondary"}
+          disabled={busy}
+          onClick={() => setActive("new")}
+        >
           Add {kind === "policy" ? "premium" : kind === "bank" ? "bank account" : kind}
         </Button>
       ) : (

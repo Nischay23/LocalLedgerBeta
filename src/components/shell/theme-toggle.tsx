@@ -28,7 +28,9 @@ function switchTheme() {
     next === root.dataset.theme ||
     !document.startViewTransition ||
     !matchMedia("(prefers-reduced-motion: no-preference)").matches ||
-    matchMedia("(forced-colors: active), (prefers-contrast: more)").matches ||
+    matchMedia(
+      "(forced-colors: active), (prefers-contrast: more), (prefers-reduced-transparency: reduce)",
+    ).matches ||
     document.visibilityState !== "visible"
   ) {
     apply();

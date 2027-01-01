@@ -2,6 +2,18 @@
 
 Self-hosted source beta. No professional security audit. Not financial advice. No investment suggestions, payments, transfers or trading. Read PRIVACY.md and NOTICES.md first. Keep the originals of all financial records.
 
+## Screenshots
+
+These examples use fictional records in the local Windows beta. Choose a screenshot to see it at full size.
+
+[![Dark Overview with net worth, spending room and a monthly cash flow chart](screenshots/overview-dark-1440.png)](screenshots/overview-dark-1440.png)
+
+[![Light Goals with three savings deadlines and a progress breakdown](screenshots/goals-light-1440.png)](screenshots/goals-light-1440.png)
+
+| Overview on mobile | Goals on mobile |
+| --- | --- |
+| [![Light Overview on a phone](screenshots/overview-light-375.png)](screenshots/overview-light-375.png) | [![Dark Goals on a phone](screenshots/goals-dark-375.png)](screenshots/goals-dark-375.png) |
+
 ## Setup
 
 Use a personal Windows 11 x64 account with PowerShell 7, Microsoft Edge, Node.js 24, pnpm 10 and Docker Desktop running Linux containers with Engine 28 or later. Keep localhost port 8443 available. Confirm your [Docker Desktop licence eligibility](https://docs.docker.com/subscription-billing/desktop-license/). On a low-memory machine close other work and allow extra time for the local build.

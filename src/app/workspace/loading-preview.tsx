@@ -48,21 +48,27 @@ function Layout({ path }: { path: string }) {
   switch (path) {
     case "/goals":
       return (
-        <div className="goal-layout">
-          <div className="sk-panel">
+        <>
+          <div className="sk-panel sk-horizon">
             <i />
-            <div className="sk-focus">
-              <i className="sk-ring" />
-              <i />
-            </div>
             <Metrics />
           </div>
-          <div className="sk-panel">
-            <i />
-            <Fields />
-            <i className="sk-action" />
+          <div className="goal-layout">
+            <div className="sk-panel">
+              <i />
+              <div className="sk-focus">
+                <i className="sk-ring" />
+                <i />
+              </div>
+              <Metrics />
+            </div>
+            <div className="sk-panel">
+              <i />
+              <Fields />
+              <i className="sk-action" />
+            </div>
           </div>
-        </div>
+        </>
       );
     case "/transactions":
       return (

@@ -1,0 +1,1443 @@
+/* Signal navigation and Folio typography. Content always has a solid reading surface. */
+:root {
+  --paper: color-mix(in srgb, var(--jv-surface) 93%, transparent);
+  --surface-shadow: 0 9px 25px #20383e08;
+  --inset: clamp(18px, 1.75vw, 28px);
+  --panel-radius: 19px;
+  --line: 1px solid var(--jv-border);
+  --edge: color-mix(in srgb, var(--jv-primary) 24%, var(--jv-border));
+}
+:root[data-theme="dark"] {
+  --surface-shadow: 0 12px 32px #0002;
+}
+.product {
+  --context: var(--jv-primary);
+  background:
+    radial-gradient(
+      ellipse 72% 450px at 70% 0%,
+      color-mix(in srgb, var(--context) 9%, transparent),
+      transparent
+    ),
+    var(--jv-canvas);
+}
+.product:has(
+  .briefing [data-level="Needs you"],
+  .reactor-core[data-state="approval"],
+  .budget-review
+) {
+  --context: var(--approval);
+}
+.product:has(
+  .briefing [data-level="Watch"],
+  .goal-heading [data-status="past_due"],
+  .workspace [data-risk="true"],
+  [data-notice="error"]
+) {
+  --context: var(--risk);
+}
+body .product .rail {
+  background: color-mix(in srgb, var(--rail-bg) 92%, transparent);
+  border-right: var(--line);
+  padding-top: 18px;
+}
+.product .rail .overline {
+  margin-block: 26px 9px;
+  font-weight: 400;
+}
+body .product .rail nav a {
+  border-radius: 12px;
+  padding-block: 10px;
+}
+.product .rail nav a:not([aria-current]) {
+  font-weight: 500;
+}
+.product .rail .brand {
+  letter-spacing: -0.05em;
+}
+body .product .toolbar {
+  padding-block: 11px;
+}
+body .product .toolbar-actions :is(button, a) {
+  border-radius: 12px;
+  min-height: 44px;
+}
+body .product .toolbar-actions .workspace-link {
+  border-color: var(--edge);
+  background: var(--wash);
+  color: var(--jv-primary);
+}
+.product .command-trigger {
+  font-weight: 400;
+}
+body .product .main-view {
+  padding-top: clamp(18px, 2vw, 32px);
+}
+body .product .page-heading {
+  border: 0;
+  padding: 0;
+  min-height: 46px;
+}
+body .product .page-heading h1 {
+  font-size: clamp(28px, 2.45vw, 38px);
+  letter-spacing: -0.048em;
+}
+body .product .workspace-mode {
+  margin-block: 4px 22px;
+  line-height: 20px;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+body .product .workspace-mode svg {
+  position: static;
+  display: inline-block;
+}
+.product .workspace :is(h2, h3) {
+  text-wrap: balance;
+}
+.product .workspace > :is(section, details, form):not(.wealth, .briefing),
+.product .workspace :is(.goal-focus, .goal-editor, .flow-section, .goal-path) {
+  border-radius: var(--panel-radius);
+  box-shadow: var(--surface-shadow);
+}
+body .product .workspace > :is(.entry-form, #vault, #imports, .journal, .broker, .wealth) {
+  padding: var(--inset);
+}
+body .product .workspace > :is(.entry-form, #vault, #imports, .journal, .broker, .wealth) > h2,
+.product .workspace .category-budgets h3,
+.product .workspace .history-heading h2 {
+  font: 600 clamp(19px, 1.6vw, 23px)/1.25 var(--font-sans);
+  letter-spacing: -0.035em;
+}
+.product .workspace :is(.text-caption, .empty-message) {
+  line-height: 1.55;
+}
+.product .workspace :is(.entry-form, .journal, .statement-drop) label {
+  font-size: 14px;
+}
+.product .workspace :is(input, select, textarea) {
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+}
+.product .workspace :is(input, select, textarea):focus-visible {
+  outline-offset: 2px;
+}
+.product .workspace :is(button, a, summary) {
+  touch-action: manipulation;
+}
+.product .workspace summary {
+  cursor: pointer;
+  line-height: 1.45;
+}
+.product .workspace summary::marker {
+  color: var(--jv-primary);
+}
+.product .workspace .jv-button {
+  border-radius: 11px;
+}
+.jv-button:disabled {
+  opacity: 1;
+  color: var(--jv-fg-muted);
+  background: var(--jv-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--jv-border);
+  cursor: not-allowed;
+}
+.product .workspace .empty-message {
+  color: var(--jv-fg-muted);
+  max-width: 58ch;
+}
+.product .workspace [role="alert"]:not(:empty),
+.product [data-notice="error"] {
+  color: var(--jv-danger-fg);
+  padding: 12px 15px;
+  background: var(--jv-danger-bg);
+  border-radius: 11px;
+  margin-block: 12px;
+  overflow-wrap: anywhere;
+}
+.product .workspace :is([data-risk="true"], .goal-heading [data-status="past_due"]) {
+  color: var(--risk);
+}
+body .product .page-tools {
+  gap: 10px;
+}
+.product .account-menu summary {
+  border-radius: 10px;
+}
+.product .account-menu summary:hover {
+  background: var(--wash);
+}
+body .product .account-menu > div {
+  border-radius: 14px;
+  border: var(--line);
+  box-shadow: 0 10px 32px #0002;
+}
+body .product .main-view .sign-in {
+  padding: clamp(22px, 3vw, 36px);
+  width: min(100%, 460px);
+  margin: clamp(26px, 5vh, 68px) auto;
+  border-radius: 24px;
+  box-shadow: var(--surface-shadow);
+}
+.access-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 56px;
+  isolation: isolate;
+  color: var(--jv-primary);
+  overflow: hidden;
+}
+.access-art .tile-icon {
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--edge);
+  background: var(--wash);
+  border-radius: 17px;
+  padding: 12px;
+}
+.access-art svg.contours {
+  position: absolute;
+  inset: auto 0 0 auto;
+  width: 74%;
+  height: 62px;
+  opacity: 0.55;
+  color: var(--jv-primary);
+}
+.product .sign-in h2 {
+  font-size: 26px;
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+.product .sign-in label {
+  font-weight: 500;
+  font-size: 15px;
+}
+.product .sign-in input {
+  width: 100%;
+  min-height: 48px;
+}
+.product .sign-in summary {
+  cursor: pointer;
+}
+.product .sign-in .jv-button {
+  min-height: 48px;
+}
+body .product:has(.sign-in) .page-heading {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  min-height: 0;
+}
+
+/* Translucency is restricted to overlays. Only overlapping layers pay for blur. */
+@supports (backdrop-filter: blur(1px)) {
+  body .product .toolbar,
+  .product ~ .mobile-dock,
+  body dialog:is(.reactor-command, .jarvis-sheet, [aria-labelledby="more-sections-title"]),
+  .product .account-menu > div {
+    background: var(--paper);
+    border-color: var(--jv-border);
+    backdrop-filter: blur(10px) saturate(110%);
+    box-shadow:
+      inset 0 1px 0 #ffffff0c,
+      0 6px 24px #0000000a;
+  }
+  body .product main .workspace #ask.reactor-chat,
+  body .product main .home-jarvis #ask.reactor-chat {
+    background: linear-gradient(125deg, var(--wash), transparent 52%), var(--paper);
+    border-color: var(--edge);
+  }
+}
+body dialog:is(.reactor-command, .jarvis-sheet) {
+  border: 1px solid var(--edge);
+  border-radius: 22px;
+}
+body dialog::backdrop {
+  background: #02070d80;
+}
+/* The theme transition composites snapshots. Skip live backdrop filtering on large frames. */
+@media (min-width: 1024px) {
+  :root[data-theme-reveal] :is(.toolbar, .account-menu > div, dialog) {
+    backdrop-filter: none !important;
+    background: var(--jv-surface) !important;
+  }
+  :root[data-theme-reveal] .reactor-core[data-state="idle"] * {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more), (forced-colors: active) {
+  body .product :is(.rail, .toolbar, .account-menu > div, #ask.reactor-chat),
+  body .product ~ .mobile-dock,
+  body dialog {
+    background: var(--jv-surface) !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+  }
+  body .product {
+    background: var(--jv-canvas);
+  }
+  body dialog::backdrop {
+    background: var(--jv-canvas);
+  }
+}
+
+/* Overview, balance provenance and chart remain adjacent on small screens. */
+body .product .workspace > .snapshot {
+  padding: var(--inset);
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 18px;
+}
+body .product .snapshot > div:first-child strong[data-missing="false"] {
+  font: 600 clamp(34px, 3.6vw, 58px)/1.12 var(--font-sans);
+  letter-spacing: -0.055em;
+}
+body .product .snapshot > div + div strong {
+  font-size: clamp(24px, 2.1vw, 33px);
+  letter-spacing: -0.043em;
+}
+body .product .snapshot h2 {
+  color: var(--jv-fg-muted);
+  font-weight: 500;
+  font-size: 16px;
+}
+body .product .snapshot .review-cash {
+  font-weight: 500;
+  min-height: 38px;
+  padding-block: 9px;
+  text-underline-offset: 4px;
+}
+.review-cash:hover {
+  text-decoration: underline;
+}
+.product .ledger-shortcuts {
+  gap: 9px;
+}
+body .product .workspace .ledger-shortcuts a {
+  font-weight: 500;
+  font-size: 14px;
+  min-height: 46px;
+  border: var(--line);
+  background: var(--jv-surface);
+  padding: 10px 13px;
+  border-radius: 12px;
+  gap: 8px;
+}
+body .product .workspace .ledger-shortcuts a > svg:last-child {
+  display: none;
+}
+body .product .workspace .ledger-shortcuts a {
+  grid-template-columns: auto auto;
+  justify-content: center;
+}
+body .product .workspace .ledger-shortcuts a:hover {
+  border-color: var(--edge);
+  background: var(--wash);
+}
+body .product .workspace .ledger-shortcuts a:last-child,
+body .product .welcome .ledger-shortcuts a:first-child {
+  background: var(--jv-primary);
+  color: var(--jv-primary-fg);
+  font-weight: 600;
+}
+body .product .workspace .ledger-shortcuts a:last-child svg,
+body .product .welcome .ledger-shortcuts a:first-child :is(small, svg) {
+  color: inherit;
+}
+body .product .welcome .ledger-shortcuts a:last-child {
+  color: var(--jv-fg);
+  background: var(--jv-surface);
+  font-weight: 500;
+}
+body .product .command-layout .workspace > .wealth {
+  padding: 4px 4px 1px;
+  border: 0;
+  margin-top: 0;
+}
+.product .command-layout .worth-parts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+body .product .command-layout .worth-parts a {
+  grid-column: auto;
+}
+body .product .command-layout .worth-parts b {
+  font-size: clamp(18px, 1.6vw, 23px);
+  letter-spacing: -0.035em;
+}
+body .product .command-layout .wealth summary {
+  min-height: 44px;
+}
+body .product .activity-grid .flow-section {
+  padding: var(--inset);
+}
+.product .command-layout .recent h2,
+.product .activity-grid .flow-section h2,
+.product .overview-targets h2 {
+  font-size: 21px;
+}
+.product .recent li {
+  padding: 14px 0;
+}
+.overview-targets {
+  padding: var(--inset);
+}
+.overview-targets > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(60px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+}
+.overview-targets > div:first-child {
+  display: flex;
+  justify-content: space-between;
+}
+.overview-targets > div + div {
+  border-top: var(--line);
+  padding-block: 14px;
+  overflow-wrap: anywhere;
+}
+.overview-targets a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 5px;
+  color: var(--jv-primary);
+}
+.overview-targets small {
+  color: var(--jv-fg-muted);
+  font-weight: 400;
+}
+.overview-targets progress {
+  width: 100%;
+  accent-color: var(--jv-primary);
+  height: 7px;
+}
+@media (forced-colors: none) {
+  .overview-targets progress {
+    appearance: none;
+    border: 0;
+    border-radius: 8px;
+    overflow: hidden;
+    background: var(--jv-border);
+  }
+  .overview-targets progress::-webkit-progress-bar {
+    background: var(--jv-border);
+  }
+  .overview-targets progress::-webkit-progress-value {
+    background: var(--jv-primary);
+  }
+  .overview-targets progress::-moz-progress-bar {
+    background: var(--jv-primary);
+  }
+}
+body .product .briefing {
+  border: var(--line);
+  background: var(--jv-surface);
+  border-radius: 16px;
+  padding: 15px var(--inset);
+}
+.product .briefing > summary {
+  font-size: 18px;
+  min-height: 38px;
+  padding-block: 6px;
+  letter-spacing: -0.02em;
+}
+.product .briefing > summary span {
+  display: inline-block;
+  letter-spacing: 0;
+}
+.product .briefing li [data-level="Good to know"] {
+  color: var(--jv-primary);
+}
+.product #market {
+  scroll-margin-top: 86px;
+}
+#market > div > :is(section, details) {
+  border-top: var(--line);
+  padding: 16px 0 0;
+  margin-block: 13px;
+}
+#market > div > section h3 {
+  font-family: var(--font-sans);
+  font-size: 17px;
+}
+#market > div > details > summary {
+  min-height: 44px;
+  padding-block: 7px;
+}
+.product .flow {
+  --bar-a: var(--jv-primary);
+  --bar-b: var(--jv-deposit);
+}
+.chart-controls {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: var(--jv-surface-sunken);
+  border-radius: 11px;
+  width: fit-content;
+  margin: 0 0 22px;
+  align-self: flex-start;
+}
+.chart-controls button {
+  display: block;
+  font: 500 14px/1.3 var(--font-sans);
+  padding: 6px 15px;
+  min-height: 40px;
+  cursor: pointer;
+  color: var(--jv-fg-muted);
+  border-radius: 9px;
+}
+body .workspace .chart-controls button[aria-pressed="true"] {
+  background: var(--jv-surface);
+  color: var(--jv-primary);
+  box-shadow: 0 1px 4px #0001;
+}
+.flow .trend-lines {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+body .flow[data-chart="Trend"] .series {
+  gap: 0;
+}
+.flow .dot {
+  position: absolute;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--bar-a);
+  border: 1px solid var(--jv-surface);
+}
+.flow .dot.out {
+  background: var(--bar-b);
+  border-radius: 2px;
+}
+.flow .series button[aria-pressed="true"] .dot {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--jv-surface);
+}
+.flow .series button[aria-pressed="true"] .axis-label {
+  color: var(--jv-primary);
+  font-weight: 600;
+}
+.flow[data-chart="Split"] .plot {
+  margin-left: 0;
+}
+.flow[data-chart="Split"] .series {
+  top: 100%;
+  height: 42px;
+}
+.flow[data-chart="Split"] .axis-label {
+  top: 0;
+}
+.income-stream {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: center;
+  height: 92%;
+  font-size: 14px;
+}
+.income-stream > div {
+  display: grid;
+  height: 100%;
+  align-items: center;
+}
+.income-stream svg {
+  width: 100%;
+  height: 100%;
+  opacity: 0.74;
+}
+.split-note {
+  display: grid;
+  height: 100%;
+  align-items: center;
+  text-align: center;
+  color: var(--jv-fg-muted);
+}
+body .product .flow-section .chart-readout {
+  margin-bottom: 14px;
+  order: 0;
+}
+body .product .flow-section .plot {
+  order: 1;
+}
+body .product .flow-section .chart-readout > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body .product .flow-section .chart-readout > div:first-child strong[data-negative="false"] {
+  color: var(--gain);
+}
+body .product main .flow-section .chart-readout > div small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.25;
+}
+@media (min-width: 1220px) {
+  body .command-layout {
+    gap: 22px;
+    grid-template-columns: minmax(0, 1fr) clamp(350px, 27vw, 404px);
+  }
+  body .command-layout .home-jarvis {
+    margin-top: 46px;
+  }
+  body .product .command-layout .flow-section h2 {
+    margin: 9px 0 24px;
+    max-width: 52%;
+  }
+  .product .command-layout .chart-controls {
+    align-self: flex-end;
+    margin-top: -62px;
+  }
+}
+
+/* Ordered deadlines and target detail. The contours are decorative, never a value scale. */
+.goal-path {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(245px, 31%) minmax(0, 1fr);
+  align-items: stretch;
+  border: var(--line);
+  overflow: hidden;
+  background: var(--jv-surface);
+}
+.goal-path-total {
+  align-self: center;
+  min-width: 0;
+  padding: var(--inset);
+  font-size: 15px;
+  color: var(--jv-fg-muted);
+}
+.goal-path-total strong {
+  display: block;
+  font-size: clamp(25px, 2.7vw, 44px);
+  line-height: 1.18;
+  color: var(--jv-fg);
+  letter-spacing: -0.055em;
+  font-weight: 600;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
+}
+.path-meter {
+  background: var(--jv-border);
+  height: 7px;
+  border-radius: 8px;
+  margin-top: 20px;
+  overflow: hidden;
+}
+.path-meter i {
+  display: block;
+  height: 100%;
+  background: var(--jv-primary);
+}
+.goal-horizon {
+  position: relative;
+  min-width: 0;
+  align-self: stretch;
+  display: grid;
+}
+.horizon-lines {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  color: var(--jv-primary);
+  mask-image: linear-gradient(transparent 16%, black 72%);
+}
+.milestones {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-evenly;
+  min-height: 228px;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 12px 15px 54px;
+  scroll-snap-type: x proximity;
+}
+.milestone {
+  flex: 1 0 124px;
+  min-width: 0;
+  max-width: 230px;
+  text-align: center;
+  margin-top: calc(var(--rise) * 70px);
+  color: var(--jv-fg);
+  font-size: 15px;
+  scroll-snap-align: center;
+}
+.milestone button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin: auto;
+  min-height: 44px;
+  padding: 6px;
+  border-radius: 10px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  line-height: 1.24;
+  cursor: pointer;
+}
+.milestone button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.milestone {
+  position: relative;
+}
+.milestone button svg {
+  flex: none;
+}
+.milestone time {
+  display: block;
+  width: fit-content;
+  margin-inline: auto;
+  padding-inline: 4px;
+  border-radius: 4px;
+  background: var(--jv-surface);
+  font-size: 14px;
+  color: var(--jv-fg-muted);
+}
+.milestone time:before,
+.milestone time:after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: calc(100% + 4px);
+  background: var(--jv-fg-muted);
+  width: 1px;
+  height: 21px;
+  pointer-events: none;
+}
+.milestone time:after {
+  width: 10px;
+  height: 10px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  top: calc(100% + 24px);
+  box-shadow: 0 0 0 3px var(--jv-surface);
+}
+.milestone[data-active="true"] time:after {
+  background: var(--jv-primary);
+  box-shadow:
+    0 0 0 3px var(--jv-surface),
+    0 0 0 5px var(--jv-primary);
+}
+body .product .milestone button:is(:hover, [aria-pressed="true"]) {
+  background: transparent;
+  color: var(--jv-primary);
+  box-shadow: none;
+}
+.goal-board .goal-switch {
+  justify-content: flex-end;
+}
+.goal-board .goal-switch button {
+  min-height: 44px;
+  border-radius: 11px;
+  padding-inline: 16px;
+}
+.goal-switch button[aria-expanded="false"] {
+  background: var(--jv-primary);
+  color: var(--jv-primary-fg);
+}
+.goal-editor[hidden] {
+  display: none !important;
+}
+.goal-layout[data-editing="false"] {
+  grid-template-columns: 1fr;
+}
+.goal-board .goal-heading h2 {
+  font: 600 clamp(21px, 1.9vw, 27px)/1.2 var(--font-sans);
+  letter-spacing: -0.035em;
+}
+.goal-board .goal-heading span {
+  font-weight: 500;
+}
+.goal-board .goal-stats dd {
+  font-weight: 500;
+}
+.goal-board .goal-visual .target-dial strong {
+  font-size: 16cqi;
+  letter-spacing: -0.05em;
+}
+@media (min-width: 850px) {
+  .goal-layout[data-editing="false"] .goal-focus {
+    grid-template-columns: 1.15fr 1fr;
+    gap: 20px 5%;
+    align-items: center;
+    grid-template-rows: auto auto;
+  }
+  .goal-layout[data-editing="false"] .goal-heading {
+    grid-column: 1/-1;
+  }
+  .goal-layout[data-editing="false"] .goal-stats {
+    grid-template-columns: 1fr 1fr;
+    border: 0;
+    gap: 18px;
+  }
+  .goal-layout[data-editing="false"] .goal-stats div {
+    border-top: var(--line);
+    padding-top: 14px;
+  }
+  .goal-layout[data-editing="false"] .goal-visual .target-dial {
+    max-width: 246px;
+  }
+}
+.goal-layout .goal-editor h2 {
+  font-family: var(--font-sans);
+}
+/* Ledger, budgets and accounts. Form controls retain a full-width, solid hit area. */
+.ledger-capacity {
+  font-size: 14px;
+  max-width: 72ch;
+}
+.ledger-capacity summary {
+  padding-block: 6px;
+}
+.ledger-capacity p {
+  padding-bottom: 8px;
+}
+.product .workspace[data-route="/transactions"] > .ledger-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.product .journal .ledger-totals {
+  border-block: var(--line);
+  padding: 16px 0 0;
+  margin: 20px 0 0;
+}
+.product .journal .ledger-totals h2 {
+  font-size: 18px;
+}
+.product .ledger-totals > div {
+  padding: 15px 0;
+}
+.product .ledger-totals span {
+  font-size: clamp(17px, 1.5vw, 22px);
+  letter-spacing: -0.03em;
+}
+.product .ledger-totals small {
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.product .journal li {
+  padding-block: 14px;
+}
+.product .ledger-empty,
+.product .vault-empty,
+.product .cover-empty {
+  border: 1px dashed var(--edge);
+  background: var(--wash);
+  padding: 22px;
+  border-radius: 15px;
+  line-height: 1.6;
+}
+.vault-empty {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+}
+.vault-empty svg {
+  color: var(--jv-primary);
+}
+.vault-empty small {
+  color: var(--jv-fg-muted);
+}
+.product .workspace .register-section > h2 {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.product .workspace .register-section > h2 svg {
+  width: 38px;
+  height: 38px;
+  padding: 8px;
+  background: var(--wash);
+  border-radius: 12px;
+}
+.product .register-section > p,
+.product #vault > p,
+.product #imports > p {
+  max-width: 72ch;
+  font-size: 15px;
+}
+.product .register-section article {
+  border-top: var(--line);
+  padding-top: 16px;
+}
+.product .register-facts {
+  row-gap: 12px;
+}
+.product .workspace[data-route="/accounts"] > .register-section:not(:has(form)) {
+  border-width: 0 0 1px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  padding-inline: 4px;
+}
+@media (min-width: 850px) {
+  .product .workspace[data-route="/accounts"] > .register-section:not(:has(form, article)) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 28px;
+    align-items: center;
+    margin-block: 0;
+    padding-block: 22px;
+  }
+  .product .workspace[data-route="/accounts"] > .register-section:not(:has(form, article)) > * {
+    margin: 0;
+  }
+  .product
+    .workspace[data-route="/accounts"]
+    > .register-section:not(:has(form, article))
+    > button {
+    grid-area: 1/2/3;
+  }
+  .product .workspace[data-route="/accounts"] > .register-section:not(:has(form, article)) > p {
+    grid-area: 2/1;
+  }
+  .product .workspace[data-route="/settings"] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    align-items: start;
+    gap: 18px;
+  }
+  .product .workspace[data-route="/settings"] > * {
+    margin: 0;
+    grid-column: 1/-1;
+  }
+  .product .workspace[data-route="/settings"] > #maintenance {
+    grid-area: auto/2/span 3;
+  }
+  .product .workspace[data-route="/settings"] > .entry-form:not(#owner, #maintenance) {
+    grid-column: 1;
+  }
+  .product .workspace[data-route="/settings"] > .workspace-mode {
+    margin: 4px 0 0;
+  }
+  .product .workspace[data-route="/documents"],
+  .product .workspace[data-route="/protection"] {
+    max-width: 940px;
+  }
+}
+body .product .workspace #maintenance summary {
+  font-size: 16px;
+  font-weight: 500;
+  min-height: 48px;
+  padding-block: 12px;
+}
+body .product .workspace .category-budgets {
+  padding-block: 22px;
+  gap: 15px;
+}
+.product .category-budgets .budget-row {
+  padding: 14px 16px;
+  border-radius: 13px;
+  background: var(--jv-surface-sunken);
+  gap: 14px;
+  align-items: center;
+}
+.product .budget-row > span {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.product .budget-row > span small {
+  font-size: 14px;
+  letter-spacing: 0;
+  font-weight: 400;
+}
+.product .budget-row button {
+  flex: none;
+}
+.product .budget-row > strong {
+  overflow-wrap: anywhere;
+}
+.product .assumption {
+  padding-block: 8px;
+}
+.product .assumption input[type="range"] {
+  cursor: pointer;
+}
+body .product .workspace[data-route="/portfolio"] > .wealth {
+  border: var(--line);
+  background: var(--jv-surface);
+  border-radius: var(--panel-radius);
+}
+.product .wealth .wealth-heading {
+  gap: 7px;
+}
+.product .workspace .allocation-overview .wealth-heading strong {
+  font-size: clamp(30px, 3.4vw, 54px);
+  letter-spacing: -0.05em;
+}
+.product .wealth .allocation-ring {
+  width: clamp(110px, 11vw, 154px);
+}
+.product .wealth-allocation button {
+  min-height: 49px;
+  border-radius: 11px;
+}
+.product .wealth-allocation button > span:first-child {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.product .wealth details > summary {
+  min-height: 46px;
+}
+.product .workspace .statement-drop,
+.product #vault label:has(.vault-file) {
+  background: var(--wash);
+  border: 1px dashed var(--hairline);
+  border-radius: 15px;
+  padding: 18px;
+  display: block;
+}
+.product .statement-drop:focus-within,
+.product #vault label:focus-within {
+  border-color: var(--jv-primary);
+}
+.product #imports summary {
+  padding-block: 7px;
+}
+.product .statement-rows {
+  border-radius: 12px;
+  scroll-padding-block: 12px;
+}
+.product .statement-line {
+  padding-inline: 8px;
+}
+.product .workspace :is(#vault, #imports) input[type="file"] {
+  font-size: 14px;
+  cursor: pointer;
+  max-width: 100%;
+}
+.product .statement-drop input::file-selector-button,
+.product .vault-file::file-selector-button {
+  border: var(--line);
+  border-radius: 10px;
+  background: var(--jv-surface);
+  padding: 10px 14px;
+  color: var(--jv-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+/* The assistant keeps the original state machine, thread and consent controls. */
+body main :is(.workspace, .jarvis-sheet, .home-jarvis) #ask.reactor-chat > .core-head {
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+body .product main :is(.workspace, .home-jarvis, .jarvis-sheet) .core-head .reactor-core {
+  width: clamp(60px, 6vw, 86px);
+  margin: 0;
+  flex: none;
+}
+body .product main .home-jarvis .core-head .reactor-core {
+  width: 62px;
+}
+.product .core-status {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  background: none;
+  padding-inline: 0;
+}
+body .product main .home-jarvis #ask.reactor-chat {
+  padding: 20px;
+  border-radius: 20px;
+}
+body .product main .reactor-chat .core-head h2 {
+  font-size: 23px;
+  letter-spacing: -0.04em;
+}
+body .product .reactor-chat .reply-facts {
+  background: var(--jv-surface);
+  border: var(--line);
+  padding: 14px 16px;
+  gap: 7px;
+  border-radius: 14px;
+}
+.product .reply-facts dd {
+  font-size: 17px;
+}
+.product .reactor-chat .jarvis-ideas {
+  gap: 7px;
+}
+.product .reactor-chat .jarvis-ideas .jv-button {
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+}
+.product .saved-replies .thread-turn {
+  padding-bottom: 18px;
+}
+.product .saved-replies .history-heading {
+  border-bottom: var(--line);
+  padding-bottom: 15px;
+}
+.product main .workspace[data-route="/jarvis"] > .workspace-mode {
+  margin-bottom: 0;
+}
+.product .saved-replies .answer {
+  line-height: 1.6;
+}
+body .product .workspace .reactor-chat .budget-review {
+  border-left: 3px solid var(--approval);
+  background: var(--jv-surface);
+}
+body main .chat-settings summary {
+  font-size: 14px;
+}
+.product .reactor-chat .core-head:has([data-state="approval"]) .core-status {
+  color: var(--approval);
+}
+.product .reactor-chat .core-head:has([data-state="error"]) .core-status {
+  color: var(--risk);
+}
+.product .sk-horizon {
+  min-height: 148px;
+  display: grid;
+  align-content: center;
+}
+.product .sk-panel {
+  border-radius: var(--panel-radius);
+}
+@media (max-width: 1023px) {
+  /* In the fixture gallery keyboard navigation moves the chart under the
+     toolbar. Let the toolbar scroll with the page and keep the dock fixed. */
+  .shell:has(.screen-controls) .toolbar {
+    position: static;
+  }
+  body .product ~ .mobile-dock {
+    inset-inline: 0;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    margin: auto;
+    width: min(calc(100% - 24px), 490px);
+    border: 1px solid var(--edge);
+    border-radius: 22px;
+    padding: 6px;
+    box-shadow: 0 6px 22px #0002;
+  }
+  body .product ~ .mobile-dock ul > * {
+    min-width: 0;
+  }
+  body .product ~ .mobile-dock :is(button, a) {
+    min-width: 0;
+    padding-inline: 0;
+    border-radius: 15px;
+  }
+  body .product ~ .mobile-dock :is(button, a)::before {
+    display: none;
+  }
+  body .product .main-view {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom));
+  }
+  html:has(.product) {
+    scroll-padding: 84px 0 108px;
+  }
+  body .product .toolbar {
+    padding-block: 8px;
+  }
+}
+@media (max-width: 760px) {
+  :root {
+    --inset: 16px;
+    --panel-radius: 16px;
+  }
+  body .product .page-heading {
+    min-height: 44px;
+  }
+  body .product .page-heading h1 {
+    font-size: clamp(21px, 6.7vw, 29px);
+  }
+  body .product .workspace-mode {
+    margin: 5px 0 15px;
+    font-size: 13px;
+  }
+  body .product .workspace > .snapshot {
+    gap: 14px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 16px;
+  }
+  body .product .snapshot > div + div {
+    padding: 0 0 0 13px;
+    border: 0;
+    border-left: var(--line);
+  }
+  body .product .snapshot > div:first-child strong[data-missing="false"] {
+    font-size: clamp(23px, 6.1vw, 33px);
+  }
+  body .product .snapshot h2 {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  body .product .snapshot strong {
+    font-size: 22px;
+  }
+  body .product .snapshot p,
+  .product .snapshot small {
+    font-size: 13px;
+  }
+  body .product .workspace .ledger-shortcuts {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 7px;
+  }
+  body .product .workspace .ledger-shortcuts a {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1.3;
+    font-size: 13px;
+    text-align: center;
+    padding: 9px 3px;
+  }
+  body .product .workspace .welcome .ledger-shortcuts {
+    grid-template-columns: 1fr;
+  }
+  body .product .workspace .welcome .ledger-shortcuts a {
+    flex-direction: row;
+    justify-content: start;
+    text-align: left;
+    gap: 14px;
+    padding: 11px 14px;
+  }
+  body .product .command-layout .worth-parts {
+    font-size: 12px;
+    gap: 6px;
+  }
+  body .product .command-layout .worth-parts b {
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  .product .worth-parts svg {
+    display: none;
+  }
+  .product .workspace .overview-targets > div + div {
+    grid-template-columns: 1fr auto;
+  }
+  .overview-targets progress {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  .overview-targets b small {
+    display: block;
+  }
+  .product .command-layout .flow-section h2 {
+    margin-bottom: 10px;
+  }
+  body .product .flow-section .chart-readout > div small {
+    font-size: 12px;
+  }
+  .product .flow-section .chart-readout > div {
+    font-size: 14px;
+  }
+  .product .chart-controls {
+    width: 100%;
+    margin-bottom: 14px;
+  }
+  .product .chart-controls button {
+    flex: 1;
+  }
+  .product .command-layout .flow-section .plot {
+    height: 142px;
+  }
+  .goal-board {
+    gap: 12px;
+  }
+  .goal-path {
+    display: block;
+  }
+  .goal-path-total {
+    padding: 16px 18px 0;
+  }
+  .goal-path-total strong {
+    font-size: 28px;
+  }
+  .goal-path-total .path-meter {
+    margin-top: 10px;
+  }
+  .milestones {
+    min-height: 154px;
+    gap: 4px;
+    padding: 8px 8px 42px;
+  }
+  .milestone {
+    flex-basis: 102px;
+    font-size: 13px;
+    margin-top: calc(var(--rise) * 34px);
+  }
+  .milestone button {
+    padding: 3px 4px;
+    line-height: 1.3;
+  }
+  .milestone button svg {
+    display: none;
+  }
+  .milestone time {
+    font-size: 12px;
+  }
+  .milestone time:before {
+    height: 11px;
+  }
+  .milestone time:after {
+    top: calc(100% + 15px);
+  }
+  .goal-board .goal-visual {
+    grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
+    text-align: left;
+    gap: 13px;
+    padding: 0;
+  }
+  .goal-board .goal-date {
+    justify-content: flex-start;
+    margin-top: 7px;
+  }
+  .goal-board .target-dial {
+    max-width: 158px;
+  }
+  .goal-board .goal-focus {
+    padding: 16px;
+  }
+  .goal-board .goal-stats {
+    gap: 10px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .goal-board .goal-stats dd {
+    font-size: 17px;
+  }
+  .goal-board .goal-stats dt {
+    font-size: 13px;
+  }
+  .goal-board .goal-heading h2 {
+    font-size: 20px;
+  }
+  .product .category-budgets .budget-row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .product .budget-row :is(strong, button) {
+    grid-column: 1/-1;
+  }
+  .product .budget-row > span {
+    font-size: 15px;
+  }
+  body .product .workspace .allocation-overview .wealth-heading strong {
+    font-size: 26px;
+  }
+  .product .wealth .allocation-ring {
+    width: 98px;
+  }
+  body .product main .workspace .core-head .reactor-core {
+    width: 52px;
+  }
+  body .product main #ask.reactor-chat > .core-head {
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .product .core-status {
+    font-size: 13px;
+  }
+  body .product .workspace .register-section > h2 {
+    font-size: 19px;
+  }
+  .product .workspace .register-section > h2 svg {
+    width: 32px;
+    height: 32px;
+    padding: 6px;
+  }
+  .product .workspace[data-route="/transactions"] > .ledger-actions {
+    gap: 8px;
+  }
+  .product .workspace[data-route="/transactions"] > .ledger-actions .jv-button {
+    font-size: 14px;
+  }
+  .product .ledger-totals > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .product .ledger-totals > div > b,
+  .product .ledger-totals > div > strong {
+    grid-column: 1/-1;
+  }
+  .product .ledger-totals > div > span {
+    text-align: left;
+    font-size: 16px;
+  }
+  .product .workspace :is(input, textarea, select) {
+    font-size: 16px;
+  }
+}
+@media (max-width: 359px) {
+  body .product .workspace > .snapshot {
+    grid-template-columns: 1fr;
+  }
+  body .product .snapshot > div + div {
+    padding: 12px 0 0;
+    border: 0;
+    border-top: var(--line);
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .product .ledger-shortcuts a,
+  .product .chart-controls button,
+  .product .milestone button,
+  .product .account-menu summary,
+  .product .entry-form button,
+  .product .page-tools .open-core {
+    transition: transform 175ms var(--settle);
+  }
+  .product .ledger-shortcuts a:active,
+  .product .chart-controls button:active,
+  .product .milestone button:active,
+  .product .account-menu summary:active,
+  .product .page-tools .open-core:active {
+    transform: scale(0.975);
+  }
+  .product .goal-visual,
+  .product .goal-editor,
+  .product .trend-lines,
+  .product .income-stream,
+  dialog[open]:is(.reactor-command, .jarvis-sheet),
+  .product .account-menu[open] > div {
+    animation: panel-settle 210ms var(--settle) backwards;
+  }
+  .product .goal-layout .target-fill {
+    transition: stroke-dashoffset 250ms var(--settle);
+  }
+  .product .goal-board .target-dial {
+    animation-duration: 240ms;
+  }
+  .product .balance-value {
+    display: inline-block;
+  }
+  .product .workspace :is(.entry-form, .broker, .journal, .ledger-shortcuts, .wealth) {
+    transition: transform 190ms var(--settle);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product :is(button, a, .dot, .bar, progress, .target-fill) {
+    transition: none !important;
+    animation: none !important;
+  }
+}
